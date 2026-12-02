@@ -15,17 +15,18 @@ web/                    前端源码
   img/wechat-qr.svg     微信二维码占位图，替换成真图
 scripts/build-index.mjs 扫描素材、生成缩略图与 manifest、装配 dist
 scripts/serve.mjs       本地预览
-dist/                   构建产物（不入库，由 Actions 部署）
+dist/                   构建产物（不入库，由 Actions 构建并部署）
 ```
 
 ## 本地开发
 
 ```bash
 npm install
-npm run dev          # 构建 + 起本地服务 http://localhost:4173
-npm run build        # 只构建，产物在 dist/（本地预览用）
-npm run build:pages  # 构建到 docs/（分支部署用，提交后自动发布）
+npm run dev      # 构建 + 起本地服务 http://localhost:4173
+npm run build    # 只构建，产物在 dist/
 ```
+
+需要看效果时 `npm run dev`，平时不用本地构建——push 后 CI 会做。
 
 ## 加一件物料
 
@@ -41,7 +42,7 @@ npm run build:pages  # 构建到 docs/（分支部署用，提交后自动发布
 }
 ```
 
-3. 执行 `npm run build:pages` → 提交 → push，站点自动更新。
+3. 提交并 push，CI 自动构建缩略图并发布，约 1 分钟上线。
 
 图片会自动生成 760px 卡片图与 1800px 灯箱图（WebP），视频自动抽首帧做封面。没有 sidecar 时标题取文件名。
 
@@ -61,17 +62,11 @@ npm run build:pages  # 构建到 docs/（分支部署用，提交后自动发布
 
 ## 部署
 
-当前走 **分支部署**：仓库 Settings → Pages 的 Source 设为 `Deploy from a branch`，分支 `main`、目录 `/docs`。`docs/` 是 `npm run build:pages` 的产物，带 `.nojekyll` 与 `CNAME`，提交即发布。
+走 **GitHub Actions**：`.github/workflows/deploy.yml` 在 push 到 `main` 时安装依赖、装 ffmpeg、构建到 `dist/` 并用 `actions/deploy-pages` 发布。Pages 的 Source 已设为 **GitHub Actions**。
 
-仓库里另存了一份 CI 版本：`ci/deploy.yml`（只提交源码，由 CI 构建发布）。推送 `.github/workflows/` 需要 GitHub CLI 具备 `workflow` 权限：
+仓库只存源码与素材，`dist/` 不入库。改完 push 即可，不需要本地构建，也不要在本地提交构建产物。
 
-```bash
-gh auth refresh -s workflow
-git mv ci/deploy.yml .github/workflows/deploy.yml
-git commit -m "ci: 启用 Actions 部署" && git push
-```
-
-推送后把 Pages 的 Source 切成 **GitHub Actions**，之后只提交 `assets/` 与 `web/` 即可，`docs/` 可以从仓库移除。
+首次构建失败的话看 Actions 日志；`sharp` 与 ffmpeg 在 ubuntu-latest 上都能直接装。
 
 ## 域名解析（Cloudflare）
 

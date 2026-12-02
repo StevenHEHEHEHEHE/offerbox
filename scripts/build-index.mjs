@@ -20,7 +20,7 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// 输出目录可通过 --out <dir> 覆盖：默认 dist（Actions 部署），传 docs 则用于分支部署
+// 输出目录默认 dist（CI 部署用），可用 --out <dir> 覆盖以便本地试验
 const outIdx = process.argv.indexOf('--out');
 const OUT =
   outIdx > -1 ? path.resolve(ROOT, process.argv[outIdx + 1]) : path.join(ROOT, 'dist');
