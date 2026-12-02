@@ -1,0 +1,7 @@
+node_modules/
+dist/
+assets/.thumbs/
+_probe/
+.DS_Store
+Thumbs.db
+*.log

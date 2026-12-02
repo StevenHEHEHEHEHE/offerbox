@@ -1,0 +1,15 @@
+{
+  "name": "offerbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "offerbox — 个人素材可视化站点",
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "dev": "node scripts/build-index.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
