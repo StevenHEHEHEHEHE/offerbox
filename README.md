@@ -22,8 +22,9 @@ dist/                   构建产物（不入库，由 Actions 部署）
 
 ```bash
 npm install
-npm run dev      # 构建 + 起本地服务 http://localhost:4173
-npm run build    # 只构建，产物在 dist/
+npm run dev          # 构建 + 起本地服务 http://localhost:4173
+npm run build        # 只构建，产物在 dist/（本地预览用）
+npm run build:pages  # 构建到 docs/（分支部署用，提交后自动发布）
 ```
 
 ## 加一件物料
@@ -40,7 +41,7 @@ npm run build    # 只构建，产物在 dist/
 }
 ```
 
-3. 提交并 push，Actions 会自动生成缩略图并发布。
+3. 执行 `npm run build:pages` → 提交 → push，站点自动更新。
 
 图片会自动生成 760px 卡片图与 1800px 灯箱图（WebP），视频自动抽首帧做封面。没有 sidecar 时标题取文件名。
 
@@ -60,9 +61,15 @@ npm run build    # 只构建，产物在 dist/
 
 ## 部署
 
-推送到 `main` 触发 `.github/workflows/deploy.yml`：安装依赖 → 构建 → 上传 `dist` → 发布到 GitHub Pages。
+当前走 **分支部署**：仓库 Settings → Pages 的 Source 设为 `Deploy from a branch`，分支 `main`、目录 `/docs`。`docs/` 是 `npm run build:pages` 的产物，带 `.nojekyll` 与 `CNAME`，提交即发布。
 
-首次上线需在仓库 Settings → Pages 确认 Source 为 **GitHub Actions**，并在 Custom domain 填 `offerbox.com.de`。
+仓库里保留了 `.github/workflows/deploy.yml`（构建产物不入库、推代码即自动构建的版本），但推送它需要 GitHub CLI 具备 `workflow` 权限：
+
+```bash
+gh auth refresh -s workflow
+```
+
+授予后把 Pages 的 Source 切成 **GitHub Actions**，就可以只提交 `assets/` 和 `web/`，由 CI 构建发布，`docs/` 即可从仓库移除。
 
 ## 域名解析（Cloudflare）
 
@@ -74,7 +81,7 @@ npm run build    # 只构建，产物在 dist/
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `stevenhehehehehe.github.io` |
 
-先加解析，再等 GitHub Pages 的 DNS 检查通过，最后开启 Enforce HTTPS。走 GitHub Pages 不需要 ICP 备案。
+Cloudflare 里这几条记录的代理状态选 **DNS only（灰云）**，否则 GitHub 无法签发 Let's Encrypt 证书。解析生效后在 Pages 设置里开启 Enforce HTTPS。走 GitHub Pages 不需要 ICP 备案。
 
 ## 限制
 
