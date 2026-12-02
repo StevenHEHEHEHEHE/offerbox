@@ -1,7 +1,3 @@
-# 启用方式：gh auth refresh -s workflow 授权后，执行
-#   git mv ci/deploy.yml .github/workflows/deploy.yml
-# 并把 Pages 的 Source 切换为 GitHub Actions。
-
 name: Deploy to GitHub Pages
 
 on:
