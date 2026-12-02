@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "offerbox — 个人素材可视化站点",
+  "description": "offerbox.com.de — 品牌物料宣传单页",
   "scripts": {
     "build": "node scripts/build-index.mjs",
+    "build:pages": "node scripts/build-index.mjs --out docs",
     "dev": "node scripts/build-index.mjs && node scripts/serve.mjs",
     "serve": "node scripts/serve.mjs"
   },

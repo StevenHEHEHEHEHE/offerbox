@@ -1,0 +1,74 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 766 >>
+stream
+BT
+/F1 26 Tf
+1 0 0 1 72 746 Tm
+(OFFERBOX) Tj
+/F1 13 Tf
+1 0 0 1 72 700 Tm
+(ASSET LIBRARY SPECIFICATION) Tj
+/F2 10 Tf
+1 0 0 1 72 666 Tm
+(Revision 0.1  /  2026-12-02) Tj
+/F1 12 Tf
+1 0 0 1 72 592 Tm
+(01  STRUCTURE) Tj
+/F2 11 Tf
+1 0 0 1 72 568 Tm
+(assets/<collection>/<file>      originals, first folder is the collection) Tj
+/F1 12 Tf
+1 0 0 1 72 512 Tm
+(02  MANIFEST) Tj
+/F2 11 Tf
+1 0 0 1 72 488 Tm
+(data/manifest.json              generated at build time, read by the frontend) Tj
+/F1 12 Tf
+1 0 0 1 72 432 Tm
+(03  TYPES) Tj
+/F2 11 Tf
+1 0 0 1 72 408 Tm
+(image / video / pdf / model / link) Tj
+/F1 12 Tf
+1 0 0 1 72 352 Tm
+(04  DEPLOY) Tj
+/F2 11 Tf
+1 0 0 1 72 328 Tm
+(push to main  ->  github actions  ->  github pages) Tj
+/F2 9 Tf
+1 0 0 1 72 82 Tm
+(offerbox.com.de) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000001074 00000 n 
+0000001149 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1219
+%%EOF

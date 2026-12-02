@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#F2F1ED"/>
+  <g fill="none" stroke="#1E2A2E" stroke-linecap="round">
+    <path d="M0 760 C 200 700, 400 820, 600 760 S 1000 700, 1200 760" stroke-width="4" stroke-opacity="0.92"/>
+    <path d="M0 812 C 200 752, 400 872, 600 812 S 1000 752, 1200 812" stroke-width="3.8" stroke-opacity="0.78"/>
+    <path d="M0 864 C 200 804, 400 924, 600 864 S 1000 804, 1200 864" stroke-width="3.6" stroke-opacity="0.62"/>
+    <path d="M0 916 C 200 856, 400 976, 600 916 S 1000 856, 1200 916" stroke-width="3.4" stroke-opacity="0.46"/>
+    <path d="M0 968 C 200 908, 400 1028, 600 968 S 1000 908, 1200 968" stroke-width="3.2" stroke-opacity="0.3"/>
+    <path d="M0 1020 C 200 960, 400 1080, 600 1020 S 1000 960, 1200 1020" stroke-width="3" stroke-opacity="0.18"/>
+  </g>
+  <circle cx="600" cy="420" r="150" fill="#1E2A2E" fill-opacity="0.12"/>
+  <circle cx="600" cy="420" r="150" fill="none" stroke="#1E2A2E" stroke-width="3" stroke-opacity="0.7"/>
+  <text x="600" y="1400" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#1E2A2E" letter-spacing="10">TIDE</text>
+  <text x="600" y="1444" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E2A2E" fill-opacity="0.5" letter-spacing="5">SERIES OF SIX</text>
+</svg>

@@ -1,0 +1,199 @@
+{
+  "site": {
+    "title": "offerbox",
+    "domain": "offerbox.com.de"
+  },
+  "generatedAt": "2026-12-02T08:48:58.955Z",
+  "stats": {
+    "total": 7,
+    "byType": {
+      "pdf": 1,
+      "image": 4,
+      "video": 1,
+      "model": 1
+    },
+    "collections": {
+      "docs": 1,
+      "poster-2026": 3,
+      "motion": 1,
+      "models": 1,
+      "typography": 1
+    }
+  },
+  "typeLabels": {
+    "image": "图片",
+    "video": "视频",
+    "pdf": "文档",
+    "model": "3D",
+    "link": "外链"
+  },
+  "items": [
+    {
+      "id": "docs-offerbox-spec",
+      "type": "pdf",
+      "typeLabel": "文档",
+      "title": "素材库规格说明",
+      "collection": "docs",
+      "tags": [
+        "文档",
+        "规范"
+      ],
+      "desc": "目录约定、manifest 结构与部署链路的单页说明。",
+      "date": "2026-12-02",
+      "src": "assets/docs/offerbox-spec.pdf",
+      "thumb": null,
+      "full": "assets/docs/offerbox-spec.pdf",
+      "ext": "pdf",
+      "size": 1423,
+      "sizeText": "1.4 KB",
+      "width": null,
+      "height": null,
+      "duration": null,
+      "url": null
+    },
+    {
+      "id": "poster-2026-aurora-01",
+      "type": "image",
+      "typeLabel": "图片",
+      "title": "Aurora Study 01",
+      "collection": "poster-2026",
+      "tags": [
+        "渐变",
+        "海报",
+        "柔和"
+      ],
+      "desc": "两张柔化光斑叠加，测试大留白与颗粒感在浅色底的层次。",
+      "date": "2026-11-28",
+      "src": "assets/poster-2026/aurora-01.svg",
+      "thumb": "assets/thumbs/poster-2026-aurora-01-card.webp",
+      "full": "assets/thumbs/poster-2026-aurora-01-full.webp",
+      "ext": "svg",
+      "size": 1496,
+      "sizeText": "1.5 KB",
+      "width": 1200,
+      "height": 1500,
+      "duration": null,
+      "url": null
+    },
+    {
+      "id": "motion-gradient-loop",
+      "type": "video",
+      "typeLabel": "视频",
+      "title": "Gradient Loop",
+      "collection": "motion",
+      "tags": [
+        "动效",
+        "循环",
+        "渐变"
+      ],
+      "desc": "5 秒无缝渐变动画，用作页面背景与转场的测试素材。",
+      "date": "2026-11-25",
+      "src": "assets/motion/gradient-loop.mp4",
+      "thumb": "assets/thumbs/motion-gradient-loop-card.webp",
+      "full": "assets/thumbs/motion-gradient-loop-full.webp",
+      "ext": "mp4",
+      "size": 82727,
+      "sizeText": "81 KB",
+      "width": null,
+      "height": null,
+      "duration": 5,
+      "url": null
+    },
+    {
+      "id": "poster-2026-tide",
+      "type": "image",
+      "typeLabel": "图片",
+      "title": "Tide",
+      "collection": "poster-2026",
+      "tags": [
+        "线条",
+        "海报",
+        "极简"
+      ],
+      "desc": "六条正弦波，间距递进、透明度递减，模拟潮汐退去的痕迹。",
+      "date": "2026-11-21",
+      "src": "assets/poster-2026/tide.svg",
+      "thumb": "assets/thumbs/poster-2026-tide-card.webp",
+      "full": "assets/thumbs/poster-2026-tide-full.webp",
+      "ext": "svg",
+      "size": 1406,
+      "sizeText": "1.4 KB",
+      "width": 1200,
+      "height": 1500,
+      "duration": null,
+      "url": null
+    },
+    {
+      "id": "models-box",
+      "type": "model",
+      "typeLabel": "3D",
+      "title": "Box / glTF 基元",
+      "collection": "models",
+      "tags": [
+        "3D",
+        "glb",
+        "测试"
+      ],
+      "desc": "Khronos 官方示例立方体，用来验证灯箱里 model-viewer 的加载与光照。",
+      "date": "2026-11-12",
+      "src": "assets/models/box.glb",
+      "thumb": null,
+      "full": "assets/models/box.glb",
+      "ext": "glb",
+      "size": 1664,
+      "sizeText": "1.6 KB",
+      "width": null,
+      "height": null,
+      "duration": null,
+      "url": null
+    },
+    {
+      "id": "poster-2026-grid-study",
+      "type": "image",
+      "typeLabel": "图片",
+      "title": "Grid Study",
+      "collection": "poster-2026",
+      "tags": [
+        "网格",
+        "构成",
+        "横向"
+      ],
+      "desc": "10×8 基线网格上的块面构成，用一处赭红打破单色秩序。",
+      "date": "2026-11-09",
+      "src": "assets/poster-2026/grid-study.svg",
+      "thumb": "assets/thumbs/poster-2026-grid-study-card.webp",
+      "full": "assets/thumbs/poster-2026-grid-study-full.webp",
+      "ext": "svg",
+      "size": 771,
+      "sizeText": "771 B",
+      "width": 1500,
+      "height": 1200,
+      "duration": null,
+      "url": null
+    },
+    {
+      "id": "typography-serif-a",
+      "type": "image",
+      "typeLabel": "图片",
+      "title": "Serif Specimen A",
+      "collection": "typography",
+      "tags": [
+        "字体",
+        "版式",
+        "衬线"
+      ],
+      "desc": "把单个字形放大到画幅极限，用一条赭红小写字母做视觉锚点。",
+      "date": "2026-10-30",
+      "src": "assets/typography/serif-a.svg",
+      "thumb": "assets/thumbs/typography-serif-a-card.webp",
+      "full": "assets/thumbs/typography-serif-a-full.webp",
+      "ext": "svg",
+      "size": 959,
+      "sizeText": "959 B",
+      "width": 1200,
+      "height": 1600,
+      "duration": null,
+      "url": null
+    }
+  ]
+}

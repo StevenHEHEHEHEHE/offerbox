@@ -20,12 +20,16 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// 输出目录可通过 --out <dir> 覆盖：默认 dist（Actions 部署），传 docs 则用于分支部署
+const outIdx = process.argv.indexOf('--out');
+const OUT =
+  outIdx > -1 ? path.resolve(ROOT, process.argv[outIdx + 1]) : path.join(ROOT, 'dist');
 const P = {
   assets: path.join(ROOT, 'assets'),
   web: path.join(ROOT, 'web'),
-  dist: path.join(ROOT, 'dist'),
+  dist: OUT,
 };
-const THUMB_DIR = path.join(P.dist, 'assets', '.thumbs');
+const THUMB_DIR = path.join(P.dist, 'assets', 'thumbs');
 const SITE_TITLE = 'offerbox';
 const SITE_DOMAIN = 'offerbox.com.de';
 
@@ -243,8 +247,8 @@ async function buildItem({ abs, rel }) {
     desc: side.desc || '',
     date: side.date || stat.mtime.toISOString().slice(0, 10),
     src: `assets/${rel}`,
-    thumb: thumbs.card ? `assets/.thumbs/${thumbs.card}` : side.thumb || null,
-    full: thumbs.full ? `assets/.thumbs/${thumbs.full}` : side.thumb || `assets/${rel}`,
+    thumb: thumbs.card ? `assets/thumbs/${thumbs.card}` : side.thumb || null,
+    full: thumbs.full ? `assets/thumbs/${thumbs.full}` : side.thumb || `assets/${rel}`,
     ext: hit.ext.replace('.', ''),
     size: stat.size,
     sizeText: humanSize(stat.size),
@@ -290,7 +294,7 @@ async function copyDir(from, to, filter) {
     recursive: true,
     filter: (src) => {
       const rel = path.relative(from, src).split(path.sep).join('/');
-      if (rel.startsWith('.thumbs')) return false;
+      if (rel.startsWith('thumbs')) return false;
       return filter(rel, src);
     },
   });
@@ -354,14 +358,16 @@ async function main() {
   await copyDir(P.web, P.dist, () => true);
   await fs.cp(P.assets, path.join(P.dist, 'assets'), {
     recursive: true,
-    filter: (src) => !path.relative(P.assets, src).split(path.sep).join('/').startsWith('.thumbs'),
+    filter: (src) => !path.relative(P.assets, src).split(path.sep).join('/').startsWith('thumbs'),
   });
   await fs.mkdir(path.join(P.dist, 'data'), { recursive: true });
   await fs.writeFile(path.join(P.dist, 'data', 'manifest.json'), JSON.stringify(manifest, null, 2));
   await fs.writeFile(path.join(P.dist, 'CNAME'), `${SITE_DOMAIN}\n`);
+  // 关闭 Jekyll，避免分支部署时忽略带下划线的文件
+  await fs.writeFile(path.join(P.dist, '.nojekyll'), '');
 
   console.log(
-    `\n✓ 构建完成：${items.length} 件素材（${Object.entries(byType).map(([k, v]) => `${manifest.typeLabels[k]} ${v}`).join(' / ')}）→ dist/  用时 ${((Date.now() - t0) / 1000).toFixed(1)}s`
+    `\n✓ 构建完成：${items.length} 件素材（${Object.entries(byType).map(([k, v]) => `${manifest.typeLabels[k]} ${v}`).join(' / ')}）→ ${path.relative(ROOT, P.dist)}/  用时 ${((Date.now() - t0) / 1000).toFixed(1)}s`
   );
 }
 
