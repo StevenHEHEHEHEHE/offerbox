@@ -17,7 +17,8 @@
 
 ## 关键入口
 
-- 页面：单页 5 段——导航 / 首屏 `#top` / 01 宣传物料 `#work` / 02 我们做什么 `#what` / 03 联系 `#contact` / 页脚。
+- 页面（2026-12-02 改版）：导航 / 首屏 `#top`（品牌大标题 + 行业胶囊）/ 数字条 `.facts` / 01 求职服务 `#services`（6 张卡片）/ 02 内推流程 `#process`（6 步）/ 03 即将上线 `#platform`（自动化求职平台 + 资讯平台）/ 防坑横幅 `.alert` / 04 宣传物料 `#work`（画廊，ID 与 app.js 绑定勿改）/ 05 关于 `#about` / 联系 `#contact` / 页脚（含「效果因人而异，以协议为准」）。
+- 设计令牌：`web/style.css` 的 `:root`（`--blue`、`--hard-c` 偏移阴影色等）与 `html[data-theme="dark"]`。
 - 数据：前端只 `fetch('data/manifest.json')`，只依赖 `items[]`；`stats`、`typeLabels` 供 chip 和徽标用。
 - 深链：`https://offerbox.com.de/#<item-id>`；主题 key：`localStorage['offerbox-theme']`。
 

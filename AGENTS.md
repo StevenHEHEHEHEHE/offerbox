@@ -22,8 +22,8 @@
 
 ## 项目速览
 
-- **是什么**：offerbox.com.de 对外宣传单页（apex 域名），已上线。完整交接文档：[offerbox-建站全记录.md](offerbox-建站全记录.md)，改动前先读相关章节。
-- **仓库**：https://github.com/StevenHEHEHEHEHE/offerbox （public，分支 `main`，push 即由 GitHub Actions 部署到 Pages）。本目录即仓库工作区（2026-12-02 已 clone）；`AGENTS.md`、`CLAUDE.md`、`.agents/`、建站文档为本地未跟踪文件，**是否提交到公开仓库需用户决定**。
+- **是什么**：offerbox.com.de 对外宣传单页（apex 域名），宣传 Offer盒子求职服务（2026-12-02 改版，原「品牌物料」定位作废）。完整交接文档：[offerbox-建站全记录.md](offerbox-建站全记录.md)，改动前先读相关章节。
+- **仓库**：https://github.com/StevenHEHEHEHEHE/offerbox （public，分支 `main`，push 即由 GitHub Actions 部署到 Pages）。本目录即仓库工作区（2026-12-02 已 clone）；规则、记忆与建站文档已入库，仓库公开，**不要写入密钥或学员隐私**。
 - **技术栈**：纯静态 HTML + CSS + 原生 JS（ES Module），零框架零打包；构建脚本 Node ≥ 22 + sharp，可选 ffmpeg / pdftoppm。
 - **启动 / 测试命令**：`npm ci --no-bin-links`（本机 D 盘不支持符号链接，见 pitfalls）→ `npm run dev`（构建并起服务 http://localhost:4173）；`npm run build`（产物 `dist/`，不提交）。上线检查见建站文档第 13 节。
 

@@ -3,42 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>offerbox — 品牌物料一站式交付</title>
+    <title>Offer盒子 — 求职内推与职业发展服务</title>
     <meta
       name="description"
-      content="offerbox：从视觉规范到成稿物料的一站式交付。海报、短片、画册与提案，按场景归档，交付即可用。"
+      content="Offer盒子：2018 年起专注求职内推与求职辅导。全职内推、实习内推、短期实训、校招陪跑、面试辅导与职业规划，覆盖金融、咨询、互联网、快消、传媒、法律等行业。"
     />
-    <meta name="theme-color" content="#FAF9F6" />
-    <meta property="og:title" content="offerbox — 品牌物料一站式交付" />
-    <meta property="og:description" content="从视觉规范到成稿物料的一站式交付。" />
+    <meta name="theme-color" content="#EEF0F7" />
+    <meta property="og:title" content="Offer盒子 — 解决你的所有求职痛点" />
+    <meta property="og:description" content="求职内推、校招陪跑、面试辅导与职业规划，一人一岗，全程跟进。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://offerbox.com.de/" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF9F6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2316161A' stroke-width='1.5'/%3E%3Cpath d='M16 7a9 9 0 0 1 0 18z' fill='%2316161A'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10z' fill='%232A35F5'/%3E%3Cpath d='M4 10l12 7 12-7M16 17v12' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
     <header class="nav" id="nav">
       <div class="wrap nav-inner">
-        <a class="brand" href="#top" aria-label="offerbox 首页">
-          <span class="mark" aria-hidden="true"></span>
-          <span class="brand-text">offerbox</span>
+        <a class="brand" href="#top" aria-label="Offer盒子 首页">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M22 4 40 14v20L22 44 4 34V14z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M4 14l18 10 18-10M22 24v20" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linejoin="round" />
+            <circle cx="38" cy="14" r="7" fill="var(--bg-solid)" stroke="var(--blue)" stroke-width="3.2" />
+          </svg>
+          <span class="brand-text">Offer盒子</span>
         </a>
         <nav class="nav-links" aria-label="站点导航">
-          <a href="#work">宣传物料</a>
-          <a href="#what">我们做什么</a>
-          <a href="#contact">联系</a>
+          <a href="#services">服务</a>
+          <a href="#process">流程</a>
+          <a href="#platform">新平台</a>
+          <a href="#work">物料</a>
+          <a href="#about">关于</a>
         </nav>
         <div class="nav-right">
           <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
-            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
               <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
             </svg>
           </button>
-          <a class="btn btn-sm" href="#contact">加微信</a>
+          <a class="btn btn-sm" href="#contact">加微信咨询</a>
         </div>
       </div>
     </header>
@@ -46,99 +54,234 @@
     <main id="top">
       <!-- ============ 首屏 ============ -->
       <section class="hero wrap">
-        <p class="eyebrow"><span class="rule" aria-hidden="true"></span>品牌物料 · 一站式交付</p>
+        <div class="hero-top">
+          <p class="hashtag">#求职服务更新啦#</p>
+          <p class="hero-since">SINCE 2018 · 8 年求职内推经验</p>
+        </div>
         <h1 class="hero-title">
-          把品牌讲清楚，<br />
-          不止一张海报。
+          <span class="hero-brand">Offer盒子</span>
+          <span class="hero-line">解决你的<em>所有</em>求职痛点</span>
         </h1>
         <p class="hero-sub">
-          <!-- TODO 替换：一句话说明你提供什么、面向谁、凭什么 -->
-          【一句话说明你提供什么】。面向【目标客户】，从视觉规范到成稿物料一次交付，平均【7】天可用，
-          尺寸、源文件与印刷参数一并给到。
+          从职业规划、简历打磨到内推直达、面试辅导，再到入职后的跟进。
+          一人一岗，不做概率海投，每一步都有在职导师陪你走完。
         </p>
         <div class="hero-actions">
-          <a class="btn" href="#contact">加微信领物料包</a>
-          <a class="btn btn-ghost" href="#work">先看看物料 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-lg" href="#contact">免费职业规划 + 简历建议</a>
+          <a class="btn btn-ghost btn-lg" href="#services">查看全部服务 <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="industries" aria-label="覆盖行业">
+          <li>央国企</li><li>金融</li><li>银行</li><li>咨询</li><li>互联网</li><li>快消</li><li>传媒</li><li>法律</li>
+        </ul>
+      </section>
+
+      <!-- ============ 数字 ============ -->
+      <section class="wrap">
+        <dl class="facts">
+          <div><dt>成立于</dt><dd>2018<span>年</span></dd></div>
+          <div><dt>合伙人团队</dt><dd>3<span>位</span></dd><p>NUS · 哥大 · LSE</p></div>
+          <div><dt>核心服务</dt><dd>6<span>类</span></dd></div>
+          <div><dt>覆盖行业</dt><dd>8<span>个</span></dd></div>
+        </dl>
+      </section>
+
+      <!-- ============ 服务 ============ -->
+      <section class="section wrap" id="services">
+        <div class="sec-head reveal">
+          <p class="sec-index">01</p>
+          <h2 class="sec-title">求职服务</h2>
+          <p class="sec-desc">六类服务覆盖从在校到工作两年内的主要求职阶段。<br />具体方案与费用因人而异，请加微信一对一沟通。</p>
         </div>
 
-        <dl class="hero-stats">
-          <div><dt>服务品牌</dt><dd>60<span>+</span></dd></div>
-          <div><dt>交付物料</dt><dd>400<span>+</span></dd></div>
-          <div><dt>平均出稿</dt><dd>7<span>天</span></dd></div>
-        </dl>
+        <div class="svc-grid">
+          <article class="svc reveal">
+            <h3 class="tag">全职内推</h3>
+            <p class="svc-lead">一人一岗定向直推，全程面试辅导，入职后跟进转正。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>应届生 · 2 年内往届生 · 就业 2 年内跳槽</dd></div>
+              <div><dt>岗位</dt><dd>央国企、金融、银行、咨询、快消、互联网 Entry level，按校招 / 社招流程投递</dd></div>
+              <div><dt>保障</dt><dd>协议写明岗位名称、职级与薪资；未获录用按协议退款</dd></div>
+            </dl>
+          </article>
+
+          <article class="svc reveal">
+            <h3 class="tag">实习内推</h3>
+            <p class="svc-lead">正式走人事流程、带薪资的实习岗位，拒绝高价二手资源。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>大二以上在校生 · Gap year 学生</dd></div>
+              <div><dt>岗位</dt><dd>金融、咨询、互联网、快消、传媒、法律，一般需实习 3 个月以上</dd></div>
+              <div><dt>收费</dt><dd>入职后收费，含简历润色与面试辅导，协助获取实习证明与推荐信</dd></div>
+            </dl>
+          </article>
+
+          <article class="svc reveal">
+            <h3 class="tag">短期实训项目</h3>
+            <p class="svc-lead">面向校招补经历与留学申请的背景提升，导师亲自带项目。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>留学申请生 · 校招补经历学生 · 海外留学生</dd></div>
+              <div><dt>内容</dt><dd>金融、咨询、互联网、快消、传媒、法律方向项目，支持背景调查与推荐信</dd></div>
+              <div><dt>收费</dt><dd>项目开始后收费，含实习后简历润色</dd></div>
+            </dl>
+          </article>
+
+          <article class="svc reveal">
+            <h3 class="tag">校招求职陪跑</h3>
+            <p class="svc-lead">跟进周期约半年，陪你走完校招全流程。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>校招应届生</dd></div>
+              <div><dt>包含</dt><dd>求职时间表、投递策略、内推、笔试题库、目标公司导师面试辅导、多轮 mock、Offer 选择与谈薪</dd></div>
+              <div><dt>方式</dt><dd>根据背景定制方案，阶段复盘</dd></div>
+            </dl>
+          </article>
+
+          <article class="svc reveal">
+            <h3 class="tag">求职面试辅导</h3>
+            <p class="svc-lead">目标行业在职导师多对一，按真实面试标准训练。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>校招应届生 · 暑期实习求职 · 2 年内跳槽</dd></div>
+              <div><dt>导师</dt><dd>金融、咨询、互联网、快消、传媒，平均从业 3 年以上，有面试官经验</dd></div>
+              <div><dt>内容</dt><dd>群面 case、专业面知识梳理、经历深挖与包装，通常 5–15 课时</dd></div>
+            </dl>
+          </article>
+
+          <article class="svc reveal">
+            <h3 class="tag">职业规划咨询</h3>
+            <p class="svc-lead">团队合伙人一对一语音沟通，先想清楚再出发。</p>
+            <dl class="svc-meta">
+              <div><dt>适合</dt><dd>对职业选择迷茫、对校招焦虑的同学</dd></div>
+              <div><dt>内容</dt><dd>定位求职方向、职业性格测试与兴趣挖掘、分享相似背景同学的选择</dd></div>
+              <div><dt>补充</dt><dd>留学申请咨询由合伙人自营工作室提供，关注公众号「馒嗒学村」</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="svc-more">更多服务筹备中…</p>
+      </section>
+
+      <!-- ============ 流程 ============ -->
+      <section class="section wrap" id="process">
+        <div class="sec-head reveal">
+          <p class="sec-index">02</p>
+          <h2 class="sec-title">内推流程</h2>
+          <p class="sec-desc">签约前确认岗位，入职后才付尾款。<br />每一步都写进协议，进度及时同步。</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-n">01</span><h3>岗位选择</h3><p>根据背景和需求确定岗位，人事岗位需先经领导简历审核。</p></li>
+          <li class="step reveal"><span class="step-n">02</span><h3>签约内推协议</h3><p>协议写明岗位名称、职级与薪资，签约后支付定金（对公账户）。</p></li>
+          <li class="step reveal"><span class="step-n">03</span><h3>面试资料辅导</h3><p>按你的情况定方案：面试问题、资料学习、项目经历梳理、一对一辅导。</p></li>
+          <li class="step reveal"><span class="step-n">04</span><h3>面试及录用</h3><p>全职一般 2–3 轮面试，及时跟进反馈；从面试到 Offer 约 1–2 个月。</p></li>
+          <li class="step reveal"><span class="step-n">05</span><h3>入职</h3><p>入职当天支付尾款，签订正式劳动合同，辅导入职注意事项。</p></li>
+          <li class="step reveal"><span class="step-n">06</span><h3>试用期跟进</h3><p>与领导沟通、工作安排有疑惑都可以找我们，协助后续转正与留用。</p></li>
+        </ol>
+      </section>
+
+      <!-- ============ 新平台 ============ -->
+      <section class="section wrap" id="platform">
+        <div class="sec-head reveal">
+          <p class="sec-index">03</p>
+          <h2 class="sec-title">即将上线</h2>
+          <p class="sec-desc">把这些年的求职经验做成工具和内容，<br />让更多同学用更低的成本少走弯路。</p>
+        </div>
+        <div class="plat-grid">
+          <article class="plat plat-dark reveal">
+            <p class="soon">即将上线 · 内测招募中</p>
+            <h3>自动化求职平台</h3>
+            <p class="plat-lead">多平台找岗位、筛岗位、写话术、跟回复，一个工作台搞定。</p>
+            <ul class="plat-list">
+              <li><b>岗位采集</b>按关键词和城市，从主流招聘平台汇总岗位</li>
+              <li><b>智能筛选</b>关键词初筛 + AI 按你的简历打分</li>
+              <li><b>个性化招呼语</b>基于简历事实生成，不夸大不编造</li>
+              <li><b>你确认后才发</b>投递节奏与上限可控，HR 回复集中跟进</li>
+            </ul>
+            <a class="btn btn-light" href="#contact">加微信报名内测</a>
+          </article>
+          <article class="plat reveal">
+            <p class="soon">规划中</p>
+            <h3>求职资讯分享平台</h3>
+            <p class="plat-lead">岗位信息、行业攻略与真实经验，持续更新。</p>
+            <ul class="plat-list">
+              <li><b>岗位速递</b>校招、实习、社招信息整理</li>
+              <li><b>行业攻略</b>金融、咨询、互联网等方向的求职路径</li>
+              <li><b>避坑指南</b>虚假内推、非人事实习的识别案例</li>
+              <li><b>经验分享</b>相似背景同学的选择与复盘</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">关注上线消息</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 防坑 ============ -->
+      <section class="wrap">
+        <div class="alert reveal">
+          <div>
+            <p class="alert-k">付费内推，先学会避坑</p>
+            <h2>遇到虚假内推、非人事实习？</h2>
+            <p>
+              我们整理了虚假内推岗位的识别案例，帮你鉴别避坑。
+              如果你已经遇到内推黑幕，可以联系我们，协助处理并提供律师支持，一起净化付费内推行业。
+            </p>
+          </div>
+          <a class="btn btn-lg" href="#contact">联系我们</a>
+        </div>
       </section>
 
       <!-- ============ 宣传物料 ============ -->
       <section class="section wrap" id="work">
         <div class="sec-head reveal">
-          <p class="sec-index">01</p>
+          <p class="sec-index">04</p>
           <h2 class="sec-title">宣传物料</h2>
-          <p class="sec-desc">
-            海报、短片、画册与提案，按使用场景归档。<br />
-            点开任意一件查看细节，素材随项目持续更新。
-          </p>
+          <p class="sec-desc">服务介绍、流程图与活动海报。<br />点开任意一件查看大图。</p>
         </div>
 
-        <div class="chips reveal" id="colChips" role="group" aria-label="按场景筛选"></div>
+        <div class="chips reveal" id="colChips" role="group" aria-label="按分类筛选"></div>
         <div class="gcount" id="count" aria-live="polite"></div>
 
         <div class="grid" id="grid"></div>
         <div class="empty" id="empty" hidden>
-          <p class="empty-k">这个场景下暂时没有物料</p>
+          <p class="empty-k">这个分类下暂时没有物料</p>
           <button class="link-btn" id="resetBtn" type="button">查看全部</button>
         </div>
       </section>
 
-      <!-- ============ 我们做什么 ============ -->
-      <section class="section wrap" id="what">
+      <!-- ============ 关于 ============ -->
+      <section class="section wrap" id="about">
         <div class="sec-head reveal">
-          <p class="sec-index">02</p>
-          <h2 class="sec-title">我们做什么</h2>
-          <p class="sec-desc">不接零散单点，只做能沉淀下来的整套物料。</p>
+          <p class="sec-index">05</p>
+          <h2 class="sec-title">关于我们</h2>
         </div>
-        <div class="services">
-          <article class="service reveal">
-            <p class="service-n">01</p>
-            <h3>一套视觉，贯穿全渠道</h3>
-            <p>从主视觉到落地页，同一套规范约束，线上投放与线下印刷不出现风格漂移。</p>
-          </article>
-          <article class="service reveal">
-            <p class="service-n">02</p>
-            <h3>按场景归档，随时可复用</h3>
-            <p>展会、线上投放、招商提案各自成组。下一个渠道要用，直接取，不用重做。</p>
-          </article>
-          <article class="service reveal">
-            <p class="service-n">03</p>
-            <h3>交付即可用</h3>
-            <p>源文件、尺寸规范、印刷参数一并给到，拿到就能发布，不留下二次返工。</p>
-          </article>
+        <div class="about reveal">
+          <p class="about-big">
+            从金融行业内推起步，<br /><em>8 年</em>积累各行业人脉。
+          </p>
+          <div class="about-text">
+            <p>
+              Offer盒子成立于 2018 年 3 月。合伙人团队 3 位分别毕业于新加坡国立大学、哥伦比亚大学、伦敦政治经济学院，
+              从业于互联网、投行与战略咨询。
+            </p>
+            <p>
+              2021 年 3 月我们成立公司，为同学提供更多元的求职服务。我们很高兴能在你求职的路上遇见你、帮助你。
+            </p>
+          </div>
         </div>
       </section>
 
       <!-- ============ 联系 ============ -->
       <section class="section wrap contact" id="contact">
-        <div class="sec-head reveal">
-          <p class="sec-index">03</p>
-          <h2 class="sec-title">联系</h2>
-        </div>
-        <div class="contact-body">
-          <div class="contact-text reveal">
-            <h3>扫码加微信，先看完整物料包</h3>
-            <p>
-              添加后备注「物料」，会直接发你一份按场景整理的样例包。也可以直接说需求，
-              我们按你的渠道给出建议，不合适也不会硬推。
-            </p>
+        <div class="contact-card reveal">
+          <div class="contact-text">
+            <h3 class="tag">联系我们</h3>
+            <h2>扫码加微信，先聊聊你的情况</h2>
+            <p>添加后备注「求职」，免费获得一次职业规划建议、简历润色意见与投递建议。具体服务方案和费用一对一沟通。</p>
             <ul class="contact-list">
               <!-- TODO 替换成真实联系方式 -->
+              <li><span>微信</span><em>扫码添加，备注「求职」</em></li>
+              <li><span>公众号</span><em>Offer盒子 · 馒嗒学村（留学）</em></li>
               <li><span>邮箱</span><a href="mailto:hi@offerbox.com.de">hi@offerbox.com.de</a></li>
-              <li><span>微信</span><em>扫码添加，备注「物料」</em></li>
-              <li><span>时间</span><em>周一至周五 10:00–19:00</em></li>
             </ul>
           </div>
-          <figure class="qr reveal">
+          <figure class="qr">
             <!-- TODO 替换：把真实二维码图片放到 web/img/ 并改这里的 src -->
-            <img src="img/wechat-qr.svg" alt="微信二维码" width="240" height="240" loading="lazy" />
-            <figcaption>微信扫码 · 备注「物料」</figcaption>
+            <img src="img/wechat-qr.svg" alt="Offer盒子 微信二维码" width="240" height="240" loading="lazy" />
+            <figcaption>微信扫码 · 备注「求职」</figcaption>
           </figure>
         </div>
       </section>
@@ -146,11 +289,11 @@
 
     <footer class="foot wrap">
       <div class="foot-left">
-        <span class="brand-text">offerbox</span>
+        <span class="brand-text">Offer盒子</span>
         <span class="foot-sep">·</span>
         <a href="https://offerbox.com.de">offerbox.com.de</a>
       </div>
-      <p class="foot-right">© 2026 offerbox</p>
+      <p class="foot-right">© 2026 Offer盒子 · 服务效果因个人背景而异，以双方协议为准</p>
     </footer>
 
     <!-- ============ 灯箱 ============ -->

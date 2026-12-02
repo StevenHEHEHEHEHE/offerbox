@@ -51,7 +51,7 @@ const metaOf = (it) => {
 const THEME_KEY = 'offerbox-theme';
 const applyTheme = (t) => {
   document.documentElement.dataset.theme = t;
-  $('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#111110' : '#FAF9F6');
+  $('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#0C0E1F' : '#EEF0F7');
 };
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 el.themeBtn.addEventListener('click', () => {
