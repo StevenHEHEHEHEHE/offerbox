@@ -63,13 +63,15 @@ npm run build:pages  # 构建到 docs/（分支部署用，提交后自动发布
 
 当前走 **分支部署**：仓库 Settings → Pages 的 Source 设为 `Deploy from a branch`，分支 `main`、目录 `/docs`。`docs/` 是 `npm run build:pages` 的产物，带 `.nojekyll` 与 `CNAME`，提交即发布。
 
-仓库里保留了 `.github/workflows/deploy.yml`（构建产物不入库、推代码即自动构建的版本），但推送它需要 GitHub CLI 具备 `workflow` 权限：
+仓库里另存了一份 CI 版本：`ci/deploy.yml`（只提交源码，由 CI 构建发布）。推送 `.github/workflows/` 需要 GitHub CLI 具备 `workflow` 权限：
 
 ```bash
 gh auth refresh -s workflow
+git mv ci/deploy.yml .github/workflows/deploy.yml
+git commit -m "ci: 启用 Actions 部署" && git push
 ```
 
-授予后把 Pages 的 Source 切成 **GitHub Actions**，就可以只提交 `assets/` 和 `web/`，由 CI 构建发布，`docs/` 即可从仓库移除。
+推送后把 Pages 的 Source 切成 **GitHub Actions**，之后只提交 `assets/` 与 `web/` 即可，`docs/` 可以从仓库移除。
 
 ## 域名解析（Cloudflare）
 
