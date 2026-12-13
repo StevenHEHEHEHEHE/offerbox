@@ -176,22 +176,30 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   text-decoration: none;
   flex: none;
 }
 
-.logo {
-  width: 32px;
-  height: 32px;
-  color: var(--ink);
-  flex: none;
+.brand-img {
+  height: 36px;
+  width: auto;
+  display: block;
 }
 
-.brand-text {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+.brand-img-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-img-light {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-img-dark {
+  display: block;
+}
+
+.brand-foot .brand-img {
+  height: 26px;
 }
 
 .nav-links {
@@ -320,16 +328,27 @@ a {
 /* ---------------- 首屏 ---------------- */
 
 .hero {
-  padding-top: clamp(44px, 7vw, 100px);
-  padding-bottom: clamp(32px, 4vw, 56px);
+  padding-top: clamp(36px, 5.5vw, 76px);
+  padding-bottom: clamp(28px, 3.8vw, 52px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
-  margin-bottom: clamp(20px, 3vw, 34px);
+  gap: 12px 18px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
 }
 
 .hashtag {
@@ -338,7 +357,7 @@ a {
   background: var(--blue);
   color: var(--on-blue);
   font-weight: 800;
-  font-size: clamp(15px, 1.4vw, 18px);
+  font-size: clamp(14px, 1.25vw, 17px);
   transform: rotate(-2deg);
   box-shadow: var(--hard);
 }
@@ -354,19 +373,19 @@ a {
 .hero-title {
   margin: 0;
   font-weight: 900;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
 .hero-brand {
   display: block;
-  font-size: clamp(56px, 11vw, 150px);
+  font-size: clamp(46px, 6.2vw, 86px);
 }
 
 .hero-line {
   display: block;
-  margin-top: 0.12em;
-  font-size: clamp(30px, 5.4vw, 74px);
+  margin-top: 0.14em;
+  font-size: clamp(26px, 3.2vw, 44px);
 }
 
 .hero-line em {
@@ -375,9 +394,9 @@ a {
 }
 
 .hero-sub {
-  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  margin: clamp(18px, 2.2vw, 26px) 0 0;
   max-width: 34em;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.85;
   color: var(--ink-2);
 }
@@ -385,8 +404,105 @@ a {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: clamp(26px, 3.4vw, 40px);
+  gap: 14px;
+  margin-top: clamp(24px, 2.8vw, 34px);
+}
+
+/* 首屏品牌宣传视频展框 */
+.hero-reel {
+  margin: 0;
+  min-width: 0;
+}
+
+.reel-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--hard-c);
+  overflow: hidden;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.reel-frame:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--hard-c);
+}
+
+.reel-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(18, 20, 43, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.reel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+.reel-ctrl {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reel-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  background: rgba(18, 20, 43, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+
+.reel-btn:hover {
+  background: rgba(18, 20, 43, 0.92);
+  transform: translateY(-1px);
+}
+
+.reel-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
 }
 
 .industries {
@@ -1272,6 +1388,11 @@ a {
 /* ---------------- 响应式 ---------------- */
 
 @media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .svc-grid,
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));

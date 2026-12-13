@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 68" fill="none">
+  <defs>
+    <linearGradient id="ob-grad-box" x1="10" y1="58" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B21FF" />
+      <stop offset="48%" stop-color="#2255FF" />
+      <stop offset="100%" stop-color="#00C2FF" />
+    </linearGradient>
+    <linearGradient id="ob-grad-o" x1="44" y1="36" x2="72" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B21FF" />
+      <stop offset="52%" stop-color="#2463FF" />
+      <stop offset="100%" stop-color="#00C8FF" />
+    </linearGradient>
+  </defs>
+  <!-- 开放式等距立方体线框 -->
+  <path
+    d="M36.5 16.2 L29.6 12.2 Q26.5 10.4 23.4 12.2 L10.6 19.6 Q7.5 21.4 7.5 25 V43 Q7.5 46.6 10.6 48.4 L23.4 55.8 Q26.5 57.6 29.6 55.8 L42.4 48.4 Q45.5 46.6 45.5 43 V40.5"
+    stroke="url(#ob-grad-box)"
+    stroke-width="5.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- 内部 Y 轴与开口短臂 -->
+  <path
+    d="M9.5 22.8 L26.5 32.6 V55.5 M26.5 32.6 L33.8 28.4"
+    stroke="url(#ob-grad-box)"
+    stroke-width="5.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- 右上跃出的字母 O 圆环 -->
+  <circle
+    cx="57.5"
+    cy="24.5"
+    r="12.2"
+    stroke="url(#ob-grad-o)"
+    stroke-width="6.2"
+  />
+</svg>

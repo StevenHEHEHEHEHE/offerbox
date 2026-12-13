@@ -13,10 +13,8 @@
     <meta property="og:description" content="求职内推、校招陪跑、面试辅导与职业规划，一人一岗，全程跟进。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://offerbox.com.de/" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10z' fill='%232A35F5'/%3E%3Cpath d='M4 10l12 7 12-7M16 17v12' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E"
-    />
+    <meta property="og:image" content="https://offerbox.com.de/img/brand-logo.jpg" />
+    <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -25,17 +23,13 @@
     <header class="nav" id="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="#top" aria-label="Offer盒子 首页">
-          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M22 4 40 14v20L22 44 4 34V14z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M4 14l18 10 18-10M22 24v20" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linejoin="round" />
-            <circle cx="38" cy="14" r="7" fill="var(--bg-solid)" stroke="var(--blue)" stroke-width="3.2" />
-          </svg>
-          <span class="brand-text">Offer盒子</span>
+          <img class="brand-img brand-img-light" src="img/logo-full.png" alt="Offer盒子" width="128" height="38" />
+          <img class="brand-img brand-img-dark" src="img/logo-full-dark.png" alt="Offer盒子" width="128" height="38" />
         </a>
         <nav class="nav-links" aria-label="站点导航">
           <a href="#services">服务</a>
           <a href="#process">流程</a>
-          <a href="#platform">新平台</a>
+          <a href="#platform">上新</a>
           <a href="#work">案例</a>
           <a href="#about">关于</a>
         </nav>
@@ -54,22 +48,59 @@
     <main id="top">
       <!-- ============ 首屏 ============ -->
       <section class="hero wrap">
-        <div class="hero-top">
-          <p class="hashtag">#求职服务更新啦#</p>
-          <p class="hero-since">SINCE 2018 · 8 年求职内推经验</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-top">
+              <p class="hashtag">#求职服务更新啦#</p>
+              <p class="hero-since">SINCE 2018 · 8 年求职内推经验</p>
+            </div>
+            <h1 class="hero-title">
+              <span class="hero-brand">Offer盒子</span>
+              <span class="hero-line">解决你的<em>所有</em>求职痛点</span>
+            </h1>
+            <p class="hero-sub">
+              从职业规划、简历打磨到内推直达、面试辅导，再到入职后的跟进。
+              一人一岗，不做概率海投，每一步都有在职导师陪你走完。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-lg" href="#contact">免费职业规划 + 简历建议</a>
+              <a class="btn btn-ghost btn-lg" href="#services">查看全部服务 <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+
+          <figure class="hero-reel">
+            <div class="reel-frame">
+              <video
+                id="heroVideo"
+                src="media/hero-showreel.mp4"
+                poster="media/hero-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Offer盒子 校招陪跑 15 秒介绍视频"
+              ></video>
+              <span class="reel-pill" aria-hidden="true"><i class="reel-dot"></i>15s · 校招求职，全程陪跑</span>
+              <div class="reel-ctrl">
+                <button class="reel-btn" id="heroPlayBtn" type="button" aria-label="暂停视频" title="暂停 / 播放">
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  </svg>
+                </button>
+                <button class="reel-btn" id="heroMuteBtn" type="button" aria-pressed="false" aria-label="开启原声">
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+                    <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span id="heroMuteText">开启声音</span>
+                </button>
+              </div>
+            </div>
+          </figure>
         </div>
-        <h1 class="hero-title">
-          <span class="hero-brand">Offer盒子</span>
-          <span class="hero-line">解决你的<em>所有</em>求职痛点</span>
-        </h1>
-        <p class="hero-sub">
-          从职业规划、简历打磨到内推直达、面试辅导，再到入职后的跟进。
-          一人一岗，不做概率海投，每一步都有在职导师陪你走完。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-lg" href="#contact">免费职业规划 + 简历建议</a>
-          <a class="btn btn-ghost btn-lg" href="#services">查看全部服务 <span aria-hidden="true">↓</span></a>
-        </div>
+
         <ul class="industries" aria-label="覆盖行业">
           <li>央国企</li><li>金融</li><li>银行</li><li>咨询</li><li>互联网</li><li>快消</li><li>传媒</li><li>法律</li>
         </ul>
@@ -174,16 +205,16 @@
         </ol>
       </section>
 
-      <!-- ============ 新平台 ============ -->
+      <!-- ============ 上新服务 ============ -->
       <section class="section wrap" id="platform">
         <div class="sec-head reveal">
           <p class="sec-index">03</p>
-          <h2 class="sec-title">即将上线</h2>
+          <h2 class="sec-title">上新服务</h2>
           <p class="sec-desc">把这些年的求职经验做成工具和内容，<br />让更多同学用更低的成本少走弯路。</p>
         </div>
         <div class="plat-grid">
           <article class="plat plat-dark reveal">
-            <p class="soon">即将上线 · 内测招募中</p>
+            <p class="soon">已上线 · 开放体验</p>
             <h3>自动化求职平台</h3>
             <p class="plat-lead">多平台找岗位、筛岗位、写话术、跟回复，一个工作台搞定。</p>
             <ul class="plat-list">
@@ -192,10 +223,10 @@
               <li><b>个性化招呼语</b>基于简历事实生成，不夸大不编造</li>
               <li><b>你确认后才发</b>投递节奏与上限可控，HR 回复集中跟进</li>
             </ul>
-            <a class="btn btn-light" href="#contact">加微信报名内测</a>
+            <a class="btn btn-light" href="#contact">加微信获取体验</a>
           </article>
           <article class="plat reveal">
-            <p class="soon">规划中</p>
+            <p class="soon">已上线 · 持续更新</p>
             <h3>求职资讯分享平台</h3>
             <p class="plat-lead">岗位信息、行业攻略与真实经验，持续更新。</p>
             <ul class="plat-list">
@@ -204,7 +235,7 @@
               <li><b>避坑指南</b>虚假内推、非人事实习的识别案例</li>
               <li><b>经验分享</b>相似背景同学的选择与复盘</li>
             </ul>
-            <a class="btn btn-ghost" href="#contact">关注上线消息</a>
+            <a class="btn btn-ghost" href="#contact">加微信获取访问</a>
           </article>
         </div>
       </section>
@@ -279,8 +310,7 @@
             </ul>
           </div>
           <figure class="qr">
-            <!-- TODO 替换：把真实二维码图片放到 web/img/ 并改这里的 src -->
-            <img src="img/wechat-qr.svg" alt="Offer盒子 微信二维码" width="240" height="240" loading="lazy" />
+            <img src="img/wechat-qr.png" alt="Offer盒子 微信二维码" width="240" height="240" loading="lazy" />
             <figcaption>微信扫码 · 备注「求职」</figcaption>
           </figure>
         </div>
@@ -289,7 +319,10 @@
 
     <footer class="foot wrap">
       <div class="foot-left">
-        <span class="brand-text">Offer盒子</span>
+        <a class="brand brand-foot" href="#top" aria-label="Offer盒子">
+          <img class="brand-img brand-img-light" src="img/logo-full.png" alt="Offer盒子" width="90" height="27" />
+          <img class="brand-img brand-img-dark" src="img/logo-full-dark.png" alt="Offer盒子" width="90" height="27" />
+        </a>
         <span class="foot-sep">·</span>
         <a href="https://offerbox.com.de">offerbox.com.de</a>
       </div>

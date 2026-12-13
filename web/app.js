@@ -353,4 +353,49 @@ window.addEventListener('popstate', () => {
   else close(true);
 });
 
+/* ---------------- 首屏宣传视频控制 ---------------- */
+
+function initHeroVideo() {
+  const video = $('#heroVideo');
+  const playBtn = $('#heroPlayBtn');
+  const muteBtn = $('#heroMuteBtn');
+  const muteText = $('#heroMuteText');
+  if (!video || !playBtn || !muteBtn) return;
+
+  const syncPlay = () => {
+    const paused = video.paused;
+    playBtn.setAttribute('aria-label', paused ? '播放视频' : '暂停视频');
+    playBtn.innerHTML = paused
+      ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  };
+
+  const syncMute = () => {
+    const on = !video.muted;
+    muteBtn.setAttribute('aria-pressed', String(on));
+    muteBtn.setAttribute('aria-label', on ? '关闭声音' : '开启原声');
+    muteBtn.querySelector('svg').innerHTML = on
+      ? '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      : '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    if (muteText) muteText.textContent = on ? '静音' : '开启声音';
+  };
+
+  playBtn.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+
+  muteBtn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted && video.paused) video.play().catch(() => {});
+    syncMute();
+  });
+
+  video.addEventListener('play', syncPlay);
+  video.addEventListener('pause', syncPlay);
+  syncPlay();
+  syncMute();
+}
+
+initHeroVideo();
 boot();
