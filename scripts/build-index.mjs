@@ -247,7 +247,7 @@ async function buildItem({ abs, rel }) {
     desc: side.desc || '',
     date: side.date || stat.mtime.toISOString().slice(0, 10),
     src: `assets/${rel}`,
-    thumb: thumbs.card ? `assets/thumbs/${thumbs.card}` : side.thumb || null,
+    thumb: thumbs.card ? `assets/thumbs/${thumbs.card}` : side.thumb || (hit.type === 'image' ? `assets/${rel}` : null),
     full: thumbs.full ? `assets/thumbs/${thumbs.full}` : side.thumb || `assets/${rel}`,
     ext: hit.ext.replace('.', ''),
     size: stat.size,

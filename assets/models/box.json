@@ -1,6 +1,0 @@
-{
-  "title": "Box / glTF 基元",
-  "tags": ["3D", "glb", "测试"],
-  "desc": "Khronos 官方示例立方体，用来验证灯箱里 model-viewer 的加载与光照。",
-  "date": "2026-11-12"
-}

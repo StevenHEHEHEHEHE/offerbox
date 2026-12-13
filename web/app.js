@@ -98,7 +98,7 @@ async function boot() {
       return r.json();
     });
   } catch (e) {
-    el.count.textContent = '物料索引加载失败，请先运行 npm run build';
+    el.count.textContent = '案例索引加载失败，请先运行 npm run build';
     console.error(e);
     return;
   }
@@ -126,7 +126,7 @@ function renderChips() {
   for (const it of state.all) colCount[it.collection] = (colCount[it.collection] || 0) + 1;
   const cols = Object.entries(colCount).sort((a, b) => b[1] - a[1]);
 
-  el.colChips.innerHTML = [{ key: 'all', label: '全部物料', n: state.all.length }]
+  el.colChips.innerHTML = [{ key: 'all', label: '全部案例', n: state.all.length }]
     .concat(cols.map(([k, n]) => ({ key: k, label: k, n })))
     .map(
       (c) =>
@@ -147,7 +147,7 @@ function renderGrid() {
   state.view.forEach((it, i) => frag.appendChild(card(it, i)));
   el.grid.replaceChildren(frag);
 
-  el.count.textContent = `${state.col === 'all' ? '全部' : state.col} — ${state.view.length} 件`;
+  el.count.textContent = `${state.col === 'all' ? '全部' : state.col} — ${state.view.length} 条`;
   el.empty.hidden = state.view.length > 0;
   el.grid.hidden = state.view.length === 0;
   initReveal();
