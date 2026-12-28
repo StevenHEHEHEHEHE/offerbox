@@ -731,6 +731,7 @@ html[data-theme="dark"] #platform {
 }
 
 .pf-card {
+  position: relative;
   display: grid;
   gap: 36px 44px;
   align-items: center;
@@ -747,12 +748,36 @@ html[data-theme="dark"] #platform {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   color: var(--on-dark);
   background: radial-gradient(90% 120% at 100% 0%, #3a45ff 0%, #12142b 60%);
+  --pf-on-bg: #fff;
+  --pf-on-ink: #12142b;
+  --pf-on-sub: #3d3f4a;
+  --pf-bar: #2a35f5;
 }
 
 .pf-news {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
   margin-top: clamp(20px, 2.4vw, 32px);
   background: var(--surface);
+  --pf-on-bg: #12142b;
+  --pf-on-ink: #fff;
+  --pf-on-sub: #d5d8f7;
+  --pf-bar: #8d94ff;
+}
+
+html[data-theme="dark"] .pf-news {
+  --pf-on-bg: #fff;
+  --pf-on-ink: #12142b;
+  --pf-on-sub: #3d3f4a;
+  --pf-bar: #2a35f5;
+}
+
+.pf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
 }
 
 #platform .pf-pill {
@@ -807,11 +832,10 @@ a.pf-video:hover {
   cursor: pointer;
 }
 
-/* 客户端界面窗口：固定浅色，等同截图 */
+/* 展示区：高度固定，切换时页面不跳 */
 .pf-win {
   position: relative;
-  align-self: stretch;
-  min-height: 436px;
+  height: 436px;
   overflow: hidden;
   background: #faf9f6;
   border: 2px solid #0b0d1f;
@@ -819,8 +843,35 @@ a.pf-video:hover {
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
 }
 
+.pf-stage {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--hard-c);
+}
+
+/* 只动 opacity 和 transform；visibility 仅用于让隐藏层不可点、不可读 */
+.pf-view,
+.pf-pn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.99);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.5s;
+}
+
+.pf-view.is-on,
+.pf-pn.is-on {
+  opacity: 1;
+  visibility: inherit;
+  transform: none;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
 .pf-view {
-  height: 100%;
+  position: absolute;
+  inset: 0;
 }
 
 .pf-view:focus-visible {
@@ -828,7 +879,7 @@ a.pf-video:hover {
   outline-color: #2a35f5;
 }
 
-.pf-view > img {
+.pf-view img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -837,14 +888,22 @@ a.pf-video:hover {
   object-position: top left;
 }
 
-.pf-view-contain > img {
+.pf-view-contain img {
   object-fit: contain;
   object-position: center;
   background: #fff;
 }
 
+.pf-stage .pf-view img {
+  object-fit: contain;
+  object-position: top center;
+}
+
+.pf-navy { background: #0f1633; }
+.pf-paper { background: #eef0f7; }
+
 /* 公司库截图：完整显示，避免窄窗口裁掉地点列 */
-#pf-v3 > img {
+#pf-v3 img {
   object-position: top;
 }
 
@@ -1001,6 +1060,9 @@ a.pf-video:hover {
 
 .pf-tab {
   appearance: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -1013,6 +1075,17 @@ a.pf-video:hover {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: color 0s linear 0.15s;
+}
+
+.pf-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pf-on-bg);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
 }
 
 .pf-tab:hover {
@@ -1033,71 +1106,129 @@ a.pf-video:hover {
   font-size: 14px;
   line-height: 1.65;
   color: #cfd2f3;
+  transition: color 0s linear 0.15s;
 }
 
-.pf-tab[aria-selected="true"] {
-  background: #fff;
-  border-color: #fff;
-  color: #12142b;
-}
-
-.pf-tab[aria-selected="true"] .pf-tab-d {
-  color: #3d3f4a;
-}
-
-/* 情报站 */
-.pf-shot {
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 8px 8px 0 var(--hard-c);
-}
-
-.pf-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-#platform .pf-points {
-  margin-top: 20px;
-}
-
-.pf-points li {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-}
-
-.pf-points b {
-  display: block;
-  font-size: 16px;
+.pf-news .pf-tab {
+  border-color: var(--line);
+  background: var(--surface-2);
   color: var(--ink);
 }
 
+.pf-news .pf-tab:hover {
+  border-color: var(--ink);
+}
+
+.pf-news .pf-tab:focus-visible {
+  outline-color: var(--blue);
+  outline-offset: -3px;
+}
+
+.pf-news .pf-tab-d {
+  color: var(--ink-2);
+}
+
+.pf-card .pf-tab[aria-selected="true"] {
+  border-color: var(--pf-on-bg);
+  color: var(--pf-on-ink);
+}
+
+.pf-tab[aria-selected="true"]::before {
+  opacity: 1;
+}
+
+.pf-card .pf-tab[aria-selected="true"] .pf-tab-d {
+  color: var(--pf-on-sub);
+}
+
+.pf-news .pf-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* 进度条同时是计时器：动画结束即切到下一张（见 app.js） */
+.pf-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pf-bar);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pf-auto .pf-tab[aria-selected="true"] .pf-bar {
+  animation: pf-progress 5s linear forwards;
+}
+
+.pf-auto.pf-paused .pf-tab[aria-selected="true"] .pf-bar {
+  animation-play-state: paused;
+}
+
+@keyframes pf-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pf-pause {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.pf-client .pf-pause {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: #12142b;
+  color: #fff;
+}
+
+.pf-pause svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.pf-pause .pf-i-play,
+.pf-pause[aria-pressed="true"] .pf-i-pause {
+  display: none;
+}
+
+.pf-pause[aria-pressed="true"] .pf-i-play {
+  display: block;
+}
+
+/* 情报面板 */
 .pf-intel {
-  grid-column: 1 / -1;
-  align-self: stretch;
-  overflow: hidden;
-  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--bg-solid);
 }
 
 .pf-nh {
-  padding: 30px 28px 0;
+  padding: 0 18px;
   background: #0f1633;
-  color: #eef1ff;
 }
 
-#platform .pf-nh h4 {
-  font-size: 44px;
-  font-weight: 900;
-  line-height: 1.1;
-}
-
-#platform .pf-nh > p {
-  margin: 6px 0 24px;
-  font-weight: 700;
+.pf-pns {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .pf-dts {
@@ -1160,10 +1291,13 @@ a.pf-video:hover {
 
 .pf-pn {
   display: grid;
+  position: absolute;
+  inset: 0;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 24px;
+  gap: 18px;
   align-items: start;
-  padding: 24px 28px 28px;
+  align-content: start;
+  padding: 14px 18px;
 }
 
 .pf-pn:focus-visible {
@@ -1171,7 +1305,7 @@ a.pf-video:hover {
 }
 
 .pf-pn li {
-  padding: 14px 16px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1268,22 +1402,34 @@ a.pf-video:hover {
   color: var(--ink-2);
 }
 
+#platform .pf-db .pf-sum {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@container (max-width: 1000px) {
+  #platform .pf-sm {
+    -webkit-line-clamp: 1;
+  }
+
+  #platform .pf-db .pf-sum {
+    -webkit-line-clamp: 3;
+  }
+}
+
 @container (max-width: 900px) {
   .pf-card {
     padding: 26px 20px;
   }
 
-  .pf-client,
-  .pf-news {
+  .pf-client {
     grid-template-columns: minmax(0, 1fr);
   }
 
   #platform .pf-intro h3 {
     font-size: 29px;
-  }
-
-  .pf-news .pf-intro {
-    order: -1;
   }
 
   .pf-row {
@@ -1292,27 +1438,63 @@ a.pf-video:hover {
   }
 
   .pf-win {
-    min-height: 0;
+    height: 460px;
   }
 
-  .pf-view > img {
-    position: static;
-    display: block;
+  .pf-view img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .pf-stage {
     height: auto;
+    aspect-ratio: 1600 / 886;
+    min-height: 420px;
+    width: 100%;
   }
 
-  .pf-nh {
-    padding: 22px 16px 0;
+  .pf-news .pf-tabs {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 210px;
+    gap: 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
   .pf-dts {
-    grid-template-columns: repeat(7, 118px);
+    grid-template-columns: repeat(7, 108px);
     overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .pf-pn {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  #platform .pf-pn .pf-sm {
+    display: none;
+  }
+
+  #platform .pf-pn li h5,
+  #platform .pf-dh h5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 16px;
+  }
+
+  .pf-db > h6:first-child,
+  #platform .pf-db .pf-sum,
+  #platform .pf-tg {
+    display: none;
+  }
+
+  #platform .pf-db p + h6 {
+    margin-top: 0;
   }
 
   .pf-why {
@@ -1320,9 +1502,49 @@ a.pf-video:hover {
   }
 }
 
-@container (max-width: 480px) {
-  .pf-btns .btn {
+@container (max-width: 560px) {
+  .pf-btns .btn,
+  .pf-head .btn {
     width: 100%;
+  }
+
+  .pf-win {
+    height: 484px;
+  }
+
+  .pf-stage {
+    aspect-ratio: 360 / 636;
+    min-height: 540px;
+  }
+
+  .pf-pn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .pf-pn li {
+    padding: 8px 12px;
+  }
+
+  .pf-pn li:nth-child(3) {
+    display: none;
+  }
+
+  #platform .pf-pn li h5,
+  #platform .pf-dh h5 {
+    -webkit-line-clamp: 2;
+  }
+
+  .pf-dh,
+  .pf-db {
+    padding: 10px 14px;
+  }
+
+  .pf-db h6 + p:not(.pf-sum) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .pf-tab {
@@ -1351,6 +1573,10 @@ a.pf-video:hover {
     padding: 8px 10px;
   }
 
+  #pf-v4 .pf-r:nth-of-type(n + 5) {
+    display: none;
+  }
+
   .pf-st {
     padding: 2px 8px;
     font-size: 12px;
@@ -1361,9 +1587,25 @@ a.pf-video:hover {
   }
 }
 
-/* [hidden] 必须压过上面的 display 设置 */
-#platform [hidden] {
-  display: none !important;
+/* 320px 级小屏：固定高度内放不下的次要内容收掉 */
+@container (max-width: 320px) {
+  .pf-win {
+    height: 540px;
+  }
+
+  #pf-v0 .pf-r:nth-of-type(n + 5),
+  #pf-v4 .pf-r:nth-of-type(n + 3),
+  .pf-db {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-view,
+  .pf-pn {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ---------------- 防坑 ---------------- */

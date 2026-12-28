@@ -415,32 +415,133 @@ function initPlatform() {
     slot.replaceWith(a);
   }
 
-  document.querySelectorAll('#platform [role="tablist"]').forEach((list) => {
-    const tabs = [...list.querySelectorAll('[role="tab"]')];
-    const select = (tab) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    list.addEventListener('click', (e) => {
-      const tab = e.target.closest('[role="tab"]');
-      if (tab) select(tab);
+  document.querySelectorAll('#platform [role="tablist"]').forEach(initTabs);
+  document.querySelectorAll('#platform [data-autoplay]').forEach(initAutoplay);
+}
+
+/** 标签切换；每次选中派发 pf:select，自动切换据此重新计时 */
+function initTabs(list) {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  list.pfSelect = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
     });
-    list.addEventListener('keydown', (e) => {
-      const i = tabs.indexOf(e.target);
-      if (i < 0) return;
-      const n = tabs.length;
-      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      const tab = tabs[(to + n) % n];
-      select(tab);
-      tab.focus();
-    });
+    // 横滑时只滚标签栏本身，不用 scrollIntoView（它会带动页面）
+    if (list.scrollWidth > list.clientWidth) {
+      const a = tab.getBoundingClientRect();
+      const b = list.getBoundingClientRect();
+      list.scrollBy({ left: a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' });
+    }
+    list.dispatchEvent(new CustomEvent('pf:select', { bubbles: true }));
+  };
+  list.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) list.pfSelect(tab);
   });
+  list.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(e.target);
+    if (i < 0) return;
+    const n = tabs.length;
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const tab = tabs[(to + n) % n];
+    list.pfSelect(tab);
+    tab.focus({ preventScroll: true });
+  });
+}
+
+/** 自动切换：5 秒的进度条动画就是计时器，暂停 = 暂停动画 */
+function initAutoplay(card) {
+  const main = card.querySelector('.pf-tabs');
+  const tabs = [...main.querySelectorAll('[role="tab"]')];
+  const button = card.querySelector('.pf-pause');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const why = { user: false, hover: false, keyboard: false, offscreen: true, hold: false };
+  let holdTimer;
+
+  const update = () => card.classList.toggle('pf-paused', document.hidden || Object.values(why).some(Boolean));
+  const restart = () => {
+    const bar = main.querySelector('[aria-selected="true"] .pf-bar');
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+  };
+  const release = () => {
+    clearTimeout(holdTimer);
+    why.hold = false;
+    update();
+  };
+  // 停 10 秒再走完整 5 秒，合计至少 15 秒
+  const hold = () => {
+    release();
+    why.hold = true;
+    holdTimer = setTimeout(release, 10000);
+    restart();
+    update();
+  };
+
+  card.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'pf-progress') return;
+    main.pfSelect(tabs[(tabs.indexOf(e.target.parentElement) + 1) % tabs.length]);
+  });
+  card.addEventListener('pf:select', (e) => {
+    if (e.target === main) restart();
+    else hold(); // 情报里的行业标签
+  });
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.pf-pause')) {
+      why.user = !why.user;
+      button.setAttribute('aria-pressed', String(why.user));
+      button.setAttribute('aria-label', why.user ? '继续自动切换' : '暂停自动切换');
+      release();
+    } else if (e.pointerType === 'touch') hold();
+    else if (e.target.closest('[role="tab"]')?.parentElement.closest('.pf-tabs') === main) release();
+  });
+  card.addEventListener('pointerenter', (e) => {
+    why.hover = e.pointerType === 'mouse';
+    update();
+  });
+  card.addEventListener('pointerleave', () => {
+    why.hover = false;
+    update();
+  });
+  card.addEventListener('pointerdown', () => {
+    why.keyboard = false;
+    update();
+  });
+  card.addEventListener('focusin', (e) => {
+    why.keyboard = e.target.matches(':focus-visible');
+    update();
+  });
+  card.addEventListener('keydown', () => {
+    why.keyboard = true;
+    update();
+  });
+  card.addEventListener('focusout', (e) => {
+    if (card.contains(e.relatedTarget)) return;
+    why.keyboard = false;
+    update();
+  });
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver(
+    ([entry]) => {
+      why.offscreen = !entry.isIntersecting;
+      update();
+    },
+    { rootMargin: '-25% 0px' }
+  ).observe(card);
+
+  const enable = () => {
+    card.classList.toggle('pf-auto', !reduce.matches);
+    button.hidden = reduce.matches;
+  };
+  reduce.addEventListener('change', enable);
+  update();
+  enable();
 }
 
 initPlatform();

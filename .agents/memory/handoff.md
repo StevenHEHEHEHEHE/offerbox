@@ -21,6 +21,7 @@
 
 ## 「上新服务」板块第二版（2026-12-28，预览）
 - 分支 StevenHEHEHEHEHE/platform-section-v2，仅本地提交，未推送、未合并、未部署。
+- 第三版：两张卡片每 5 秒自动切换（web/app.js 的 initAutoplay，进度条动画即计时器）；情报站画面是 web/img/platform/{d,m}-*.webp 静态截图，情报站改版后需重截。
 - 情报是写死在 web/index.html 的静态 demo；介绍视频地址填 web/app.js 的 INTRO_VIDEO_URL；选岗/填表/跟进三处示意界面待换真实截图（替换 .pf-ui 为 img）。
 
 ## 下次接手第一步
