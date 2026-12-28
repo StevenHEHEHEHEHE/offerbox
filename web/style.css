@@ -843,6 +843,11 @@ a.pf-video:hover {
   background: #fff;
 }
 
+/* 公司库截图：完整显示，避免窄窗口裁掉地点列 */
+#pf-v3 > img {
+  object-position: top;
+}
+
 .pf-ui {
   height: 100%;
   padding: 22px 24px;
