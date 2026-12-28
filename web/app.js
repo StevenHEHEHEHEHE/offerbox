@@ -397,5 +397,52 @@ function initHeroVideo() {
   syncMute();
 }
 
+/* ---------------- 上新服务 ---------------- */
+
+/** 介绍视频地址：填上后「即将上线」占位会变成可点击的链接 */
+const INTRO_VIDEO_URL = '';
+
+function initPlatform() {
+  const slot = $('#pfVideo');
+  if (slot && INTRO_VIDEO_URL) {
+    const a = Object.assign(document.createElement('a'), {
+      className: slot.className,
+      href: INTRO_VIDEO_URL,
+      target: '_blank',
+      rel: 'noopener',
+      textContent: '看 95 秒介绍',
+    });
+    slot.replaceWith(a);
+  }
+
+  document.querySelectorAll('#platform [role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (tab) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    list.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (tab) select(tab);
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(e.target);
+      if (i < 0) return;
+      const n = tabs.length;
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const tab = tabs[(to + n) % n];
+      select(tab);
+      tab.focus();
+    });
+  });
+}
+
+initPlatform();
 initHeroVideo();
 boot();

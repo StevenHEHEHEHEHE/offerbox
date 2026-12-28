@@ -211,32 +211,343 @@
           <h2 class="sec-title">上新服务</h2>
           <p class="sec-desc">把这些年的求职经验做成工具和内容，<br />让更多同学用更低的成本少走弯路。</p>
         </div>
-        <div class="plat-grid">
-          <article class="plat plat-dark reveal">
-            <p class="soon">已上线 · 开放体验</p>
-            <h3>自动化求职平台</h3>
-            <p class="plat-lead">多平台找岗位、筛岗位、写话术、跟回复，一个工作台搞定。</p>
-            <ul class="plat-list">
-              <li><b>岗位采集</b>按关键词和城市，从主流招聘平台汇总岗位</li>
-              <li><b>智能筛选</b>关键词初筛 + AI 按你的简历打分</li>
-              <li><b>个性化招呼语</b>基于简历事实生成，不夸大不编造</li>
-              <li><b>你确认后才发</b>投递节奏与上限可控，HR 回复集中跟进</li>
+
+        <article class="pf-card pf-client reveal">
+          <div class="pf-intro">
+            <p class="pf-pill">Windows 客户端</p>
+            <h3>Offer盒子<br />AI 求职客户端</h3>
+            <p class="pf-lead">AI 帮你收集岗位、挑选岗位、填写网申、练习面试。每个平台的进展，都汇总在一个工作台里。</p>
+            <div class="pf-btns">
+              <a class="btn btn-light" href="#contact">加微信获取体验</a>
+              <!-- 介绍视频地址填在 app.js 的 INTRO_VIDEO_URL -->
+              <span class="btn pf-video" id="pfVideo" aria-disabled="true">介绍视频即将上线</span>
+            </div>
+          </div>
+
+          <div class="pf-win">
+              <div class="pf-view" role="tabpanel" id="pf-v0" aria-labelledby="pf-t0" tabindex="0">
+                <!-- 示意界面：换真实截图时，把整个 .pf-ui 换成一张 <img src="img/platform/xxx.webp" alt="…" loading="lazy" /> -->
+                <div class="pf-ui"><h4>AI 选岗 <small>按当前简历：数据分析与产品方向</small></h4><div class="pf-r pf-on"><span class="pf-k">BOSS</span><div><b>数据分析实习生</b><small>青坛积木科技 · 杭州</small></div><small class="pf-why">SQL、A/B 测试经历匹配</small><strong>94</strong></div><div class="pf-r"><span class="pf-k">应届生</span><div><b>商业分析师（2027 届）</b><small>拾贝增长科技 · 上海</small></div><small class="pf-why">届别和城市都符合</small><strong>92</strong></div><div class="pf-r"><span class="pf-k">BOSS</span><div><b>BI 分析师</b><small>云杉算盘网络 · 北京</small></div><small class="pf-why">有看板搭建经历</small><strong>88</strong></div><div class="pf-r"><span class="pf-k">智联</span><div><b>数据分析实习生</b><small>蓝汀云仓 · 广州</small></div><small class="pf-why">Python 项目可迁移</small><strong>87</strong></div><div class="pf-r pf-lo"><span class="pf-k">猎聘</span><div><b>产品经理</b><small>鹿鳍地图数据 · 上海</small></div><small class="pf-why">要求 3 年经验，建议跳过</small><strong>54</strong></div></div>
+              </div>
+              <div class="pf-view" role="tabpanel" id="pf-v1" aria-labelledby="pf-t1" tabindex="0" hidden>
+                <!-- 示意界面：换真实截图时，把整个 .pf-ui 换成一张 <img src="img/platform/xxx.webp" alt="…" loading="lazy" /> -->
+                <div class="pf-ui"><h4>企业官网网申 <small>纸鸢星图科技 · 数据产品校招</small></h4><div class="pf-pg"><i></i></div><p class="pf-ps">已自动填写 18 / 20 项，还有 2 项需要你确认</p><div class="pf-ff"><div class="pf-f"><small>姓名</small><b>林知夏</b></div><div class="pf-f"><small>最高学历</small><b>硕士研究生</b></div><div class="pf-f"><small>毕业院校</small><b>澜汀理工大学</b></div><div class="pf-f"><small>所学专业</small><b>数据科学与大数据技术</b></div><div class="pf-f"><small>毕业时间</small><b>2027 年 6 月</b></div><div class="pf-f"><small>意向城市</small><b>上海、杭州、深圳</b></div><div class="pf-f pf-q"><small>是否服从调剂</small><b>请你选择</b></div><div class="pf-f pf-q"><small>最早到岗时间</small><b>请你确认</b></div></div></div>
+              </div>
+              <div class="pf-view" role="tabpanel" id="pf-v2" aria-labelledby="pf-t2" tabindex="0" hidden>
+                <img src="img/platform/interview.webp" alt="面试训练场界面" width="1200" height="756" loading="lazy" decoding="async" />
+              </div>
+              <div class="pf-view" role="tabpanel" id="pf-v3" aria-labelledby="pf-t3" tabindex="0" hidden>
+                <img src="img/platform/library.webp" alt="网申公司库界面" width="1200" height="756" loading="lazy" decoding="async" />
+              </div>
+              <div class="pf-view" role="tabpanel" id="pf-v4" aria-labelledby="pf-t4" tabindex="0" hidden>
+                <!-- 示意界面：换真实截图时，把整个 .pf-ui 换成一张 <img src="img/platform/xxx.webp" alt="…" loading="lazy" /> -->
+                <div class="pf-ui"><h4>全平台跟进 <small>4 个招聘平台 + 企业官网</small></h4><div class="pf-r"><span class="pf-k">BOSS</span><div><b>榫卯软件 · 内容运营</b><small>这个岗位在现场办公，你可以接受吗？</small></div><span class="pf-st pf-bg-blue">HR 有新消息</span></div><div class="pf-r"><span class="pf-k">官网</span><div><b>蓝釉零件网 · 产品助理</b><small>今天已提交网申</small></div><span class="pf-st pf-bg-violet">等笔试通知</span></div><div class="pf-r"><span class="pf-k">猎聘</span><div><b>横井算法工坊 · 商业分析师</b><small>等待企业查看</small></div><span class="pf-st pf-bg-slate">已投递</span></div><div class="pf-r"><span class="pf-k">智联</span><div><b>荞麦灯塔软件 · BI 分析师</b><small>下一步：准备业务面</small></div><span class="pf-st pf-bg-green">面试中</span></div><div class="pf-r"><span class="pf-k">应届生</span><div><b>拾贝增长科技 · 商业分析师</b><small>等待企业查看</small></div><span class="pf-st pf-bg-slate">已投递</span></div></div>
+              </div>
+              <div class="pf-view pf-view-contain" role="tabpanel" id="pf-v5" aria-labelledby="pf-t5" tabindex="0" hidden>
+                <img src="img/platform/data.webp" alt="求职数据概览界面" width="1200" height="814" loading="lazy" decoding="async" />
+              </div>
+          </div>
+
+          <div class="pf-tabs" role="tablist" aria-label="客户端功能">
+            <p class="pf-group" role="presentation">AI 帮你做</p>
+            <div class="pf-row" role="presentation">
+                <button class="pf-tab" type="button" role="tab" id="pf-t0" aria-controls="pf-v0" aria-selected="true">
+                  <span class="pf-tab-t">AI 全天选岗</span><span class="pf-tab-d">按你的简历给招聘平台上的岗位逐个打分，合适的排在前面。</span>
+                </button>
+                <button class="pf-tab" type="button" role="tab" id="pf-t1" aria-controls="pf-v1" aria-selected="false" tabindex="-1">
+                  <span class="pf-tab-t">网申自动填表</span><span class="pf-tab-d">打开企业官网的网申页，自动把简历资料填进对应栏目。</span>
+                </button>
+                <button class="pf-tab" type="button" role="tab" id="pf-t2" aria-controls="pf-v2" aria-selected="false" tabindex="-1">
+                  <span class="pf-tab-t">AI 模拟面试</span><span class="pf-tab-d">按公司和岗位出题，和 AI 对练，练完存进自己的面试库。</span>
+                </button>
+                <button class="pf-tab" type="button" role="tab" id="pf-t3" aria-controls="pf-v3" aria-selected="false" tabindex="-1">
+                  <span class="pf-tab-t">全网岗位收集</span><span class="pf-tab-d">招聘平台和企业官网的岗位汇到一处，按地点、届别和截止时间筛。</span>
+                </button>
+            </div>
+            <p class="pf-group" role="presentation">工作台上看</p>
+            <div class="pf-row pf-row-2" role="presentation">
+                <button class="pf-tab" type="button" role="tab" id="pf-t4" aria-controls="pf-v4" aria-selected="false" tabindex="-1">
+                  <span class="pf-tab-t">全平台跟进</span><span class="pf-tab-d">BOSS、猎聘、智联、应届生和企业网申，进展都在工作台里看。</span>
+                </button>
+                <button class="pf-tab" type="button" role="tab" id="pf-t5" aria-controls="pf-v5" aria-selected="false" tabindex="-1">
+                  <span class="pf-tab-t">求职数据可视化</span><span class="pf-tab-d">投了多少、多少回复、走到哪一轮，用图表看清楚。</span>
+                </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card pf-news reveal">
+          <div class="pf-shot">
+            <img src="img/platform/news.webp" alt="情报站日报首页" width="1200" height="755" loading="lazy" decoding="async" />
+          </div>
+          <div class="pf-intro">
+            <p class="pf-pill">免费阅读 · 每天 08:00 更新</p>
+            <h3>Offer盒子情报站</h3>
+            <p class="pf-lead">每天一期求职日报，讲清楚行业里发生了什么、影响哪些岗位、你这周可以做什么。</p>
+            <ul class="pf-points">
+              <li><b>求职日报</b>先给判断，再附上依据和原文出处</li>
+              <li><b>面试谈资</b>把当天的行业新闻整理成面试里能聊的内容</li>
             </ul>
-            <a class="btn btn-light" href="#contact">加微信获取体验</a>
-          </article>
-          <article class="plat reveal">
-            <p class="soon">已上线 · 持续更新</p>
-            <h3>求职资讯分享平台</h3>
-            <p class="plat-lead">岗位信息、行业攻略与真实经验，持续更新。</p>
-            <ul class="plat-list">
-              <li><b>岗位速递</b>校招、实习、社招信息整理</li>
-              <li><b>行业攻略</b>金融、咨询、互联网等方向的求职路径</li>
-              <li><b>避坑指南</b>虚假内推、非人事实习的识别案例</li>
-              <li><b>经验分享</b>相似背景同学的选择与复盘</li>
-            </ul>
-            <a class="btn btn-ghost" href="#contact">加微信获取访问</a>
-          </article>
-        </div>
+            <div class="pf-btns">
+              <a class="btn" href="https://news.offerbox.com.de/" target="_blank" rel="noopener">阅读今天的日报</a>
+            </div>
+          </div>
+
+          <!-- 静态展示 demo：条目直接写在页面里，不请求情报站，也不自动更新 -->
+          <div class="pf-intel">
+            <div class="pf-nh">
+              <h4>情报</h4>
+              <p>日报背后的素材都在这里，按你投的方向看。</p>
+              <div class="pf-dts" role="tablist" aria-label="按行业查看情报">
+                  <button class="pf-dt pf-c-all" type="button" role="tab" id="pf-d0" aria-controls="pf-p0" aria-selected="true"><span><b>全部</b><i>1626 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-fin" type="button" role="tab" id="pf-d1" aria-controls="pf-p1" aria-selected="false" tabindex="-1"><span><b>金融</b><i>184 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-net" type="button" role="tab" id="pf-d2" aria-controls="pf-p2" aria-selected="false" tabindex="-1"><span><b>互联网</b><i>574 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-fmcg" type="button" role="tab" id="pf-d3" aria-controls="pf-p3" aria-selected="false" tabindex="-1"><span><b>快消·耐消</b><i>330 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-soe" type="button" role="tab" id="pf-d4" aria-controls="pf-p4" aria-selected="false" tabindex="-1"><span><b>国央企</b><i>54 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-con" type="button" role="tab" id="pf-d5" aria-controls="pf-p5" aria-selected="false" tabindex="-1"><span><b>咨询</b><i>19 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+                  <button class="pf-dt pf-c-ai" type="button" role="tab" id="pf-d6" aria-controls="pf-p6" aria-selected="false" tabindex="-1"><span><b>AI×</b><i>549 条</i></span><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 12 20 22 2 12z" fill="currentColor"/><path d="M2 14 19 24v18L2 32z" fill="currentColor" opacity=".65"/><path d="M38 14 21 24v18l17-10z" fill="currentColor" opacity=".4"/></svg></button>
+              </div>
+            </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p0" aria-labelledby="pf-d0" tabindex="0">
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-soe">■ 国央企</em>澎湃·能见度　12-28 18:46</p>
+                        <h5>中国特种化工集团领导班子确定，董事长朱鹏来自中国电科</h5>
+                        <p class="pf-sm">新央企中国特种化工集团有限公司核心领导团队公布，朱鹏任董事长，闫哲任总经理；公司于2026年11月6日注册成立，注册资本100亿元人民币。北化股份与江南化工公告显示，相关股权管理职责将托管予中国特化集团并后续无偿划转，资产整合同步推进。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>虎嗅　12-28 18:41</p>
+                        <h5>国产大模型企业2026年商业化盘点：Agent落地提速，收入仍难覆盖巨额投入</h5>
+                        <p class="pf-sm">文章盘点字节跳动、阿里巴巴、腾讯、百度、月之暗面、DeepSeek、智谱、MiniMax八家企业的2026年进展，认为大模型落地重点已从聊天转向办公Agent。文中列出WorkBuddy年化收入超5亿美元、字节大模型业务ARR破500亿元、阿里云MaaS ARR破300亿元等数据，同时指出腾讯第三季度新AI产品拖累经营利润约152亿元，2027年续费、毛利和算力自给率将成为关键检验。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>界面新闻　12-28 17:45</p>
+                        <h5>中国汽车2027年或迎出清加速，车企缩减新车投放并推进品牌整合</h5>
+                        <p class="pf-sm">界面新闻采访多位行业人士判断，2027年中国汽车市场有望恢复增长，但产业出清可能进一步加快，涉及品牌去留、新车投放、人员规模和销售网络。乘联分会预测2026年国内乘用车零售量从2374万辆降至1850万辆，理想汽车计划将车型更新周期延长至两年左右、2027年补充一至两款车型。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>36氪　12-28 17:01</p>
+                        <h5>字节跳动将 TikTok 短剧业务整合进番茄系，海外短剧资源拟向 PineDrama 集中</h5>
+                        <p class="pf-sm">字节跳动将 TikTok 旗下短剧业务整合进番茄系，涉及短剧 App PineDrama、站内小程序 TikTok Mini Dramas 等，原负责人陈是改向张超汇报。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-soe">
+                        <p>国央企　澎湃·能见度</p>
+                        <h5>中国特种化工集团领导班子确定，董事长朱鹏来自中国电科</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>新央企中国特种化工集团有限公司核心领导团队公布，朱鹏任董事长，闫哲任总经理；公司于2026年11月6日注册成立，注册资本100亿元人民币。北化股份与江南化工公告显示，相关股权管理职责将托管予中国特化集团并后续无偿划转，资产整合同步推进。</p>
+                        <h6>为什么值得看</h6><p>领导班底与上市公司股权托管、划转安排同时披露，为理解新央企的业务整合路径提供了具体线索。</p><p class="pf-tg"><span>行业风向</span><span>国央企</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p1" aria-labelledby="pf-d1" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fin">■ 金融</em>虎嗅　12-28 15:36</p>
+                        <h5>新华基金多次股权变更叠加债券违约冲击，2022 年除税后亏损 4.8 亿元</h5>
+                        <p class="pf-sm">新华基金在多次股权变更与债券违约事件冲击下，2022 年实现除税后亏损 4.8 亿元，作者粗略统计其在精功集团和东旭债券违约事件中的损失或超过 20 亿元。文章称股权变更期间新产品申报受阻，使其错过部分牛市扩张机会，主动权益人才也随股东变动流失；2025 年 11 月，公司董事会审议通过向恒泰证券申请不超过 3000 万元借款以补充流动资金。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fin">■ 金融</em>21经济网·金融　12-25 15:47</p>
+                        <h5>工行、农行、人保定增同日落地，合计募资2750亿元，财政部出资2150亿元</h5>
+                        <p class="pf-sm">工行、农行、中国人保于12月24日晚间同步披露定增结果，合计募资2750亿元，其中财政部出资2150亿元，认购股份均锁定五年。工行、农行分别募资1000亿元和1600亿元，人保募资150亿元，三家发行价均高于12月24日A股收盘价，发行后控制权均未改变。本轮落地的是今年3000亿元特别国债注资部署，文章将其动因指向监管资本要求抬升、净息差收窄及保险偿付能力夯实。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fin">■ 金融</em>华尔街见闻　12-25 02:12</p>
+                        <h5>股份行年内净偿还超万亿同业存单，非银存款增长打开负债调整窗口</h5>
+                        <p class="pf-sm">截至2026年12月22日，国内12家股份行年内约8.02万亿元同业存单到期、累计发行6.96万亿元，净偿还约1.06万亿元，年内银行同业存单备案额度压降超九成来自股份行。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fin">■ 金融</em>界面新闻　12-23 21:02</p>
+                        <h5>国泰海通聘任聂小刚为新任总裁，结束五个多月代行职责安排</h5>
+                        <p class="pf-sm">国泰海通证券12月23日公告聘任聂小刚为公司总裁，董事长朱健不再代为履行总裁职责；聂小刚此前担任公司执行董事、副总裁，职业经历横跨投行、战略、股权投资、财务及风险管理等领域。文章同时梳理合并后整合进展，包括资管与另类子公司吸收合并、私募子公司控股合并，以及国泰君安国际预计于2027年2月1日完成退市等安排。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-fin">
+                        <p>金融　虎嗅</p>
+                        <h5>新华基金多次股权变更叠加债券违约冲击，2022 年除税后亏损 4.8 亿元</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>新华基金在多次股权变更与债券违约事件冲击下，2022 年实现除税后亏损 4.8 亿元，作者粗略统计其在精功集团和东旭债券违约事件中的损失或超过 20 亿元。文章称股权变更期间新产品申报受阻，使其错过部分牛市扩张机会，主动权益人才也随股东变动流失；2025 年 11 月，公司董事会审议通过向恒泰证券申请不超过 3000 万元借款以补充流动资金。</p>
+                        <h6>为什么值得看</h6><p>文章把新华基金的股权变更、产品发行停滞、债券违约损失与年度亏损串成一条线，可用于理解中小基金公司的经营风险。</p><p class="pf-tg"><span>雇主动态</span><span>资管/基金</span><span>财报/业绩</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p2" aria-labelledby="pf-d2" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>虎嗅　12-28 18:41</p>
+                        <h5>国产大模型企业2026年商业化盘点：Agent落地提速，收入仍难覆盖巨额投入</h5>
+                        <p class="pf-sm">文章盘点字节跳动、阿里巴巴、腾讯、百度、月之暗面、DeepSeek、智谱、MiniMax八家企业的2026年进展，认为大模型落地重点已从聊天转向办公Agent。文中列出WorkBuddy年化收入超5亿美元、字节大模型业务ARR破500亿元、阿里云MaaS ARR破300亿元等数据，同时指出腾讯第三季度新AI产品拖累经营利润约152亿元，2027年续费、毛利和算力自给率将成为关键检验。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>36氪　12-28 17:01</p>
+                        <h5>字节跳动将 TikTok 短剧业务整合进番茄系，海外短剧资源拟向 PineDrama 集中</h5>
+                        <p class="pf-sm">字节跳动将 TikTok 旗下短剧业务整合进番茄系，涉及短剧 App PineDrama、站内小程序 TikTok Mini Dramas 等，原负责人陈是改向张超汇报。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>钛媒体 TMTPost　12-28 13:41</p>
+                        <h5>京东采销年终奖传平均26薪，高薪背后是自营采购与库存风险</h5>
+                        <p class="pf-sm">京东2026年年终奖方案传出，采销平均26薪、上不封顶，高于今年升级至20薪部门A+绩效员工全年24薪的水平；京东同时以采销智能体承担选品、动态定价和补货等工作。文章结合约6亿元采购追觅库存、库存周转升至41.2天及应付账期变化，分析采销薪酬上涨与京东自营采购、供应商风险分担之间的关系。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>Sixth Tone　12-28 13:41</p>
+                        <h5>AI短剧2026年放量增长，但制作降本未带来收益普及</h5>
+                        <p class="pf-sm">AI生成短剧在2026年进入规模化制作阶段，字节跳动旗下红果短剧截至2026年7月日活达1.68亿；代表作《万妖图录传》上线不足九个月扩展至15季、近1800集，累计播放量超100亿。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-net">
+                        <p>互联网　虎嗅</p>
+                        <h5>国产大模型企业2026年商业化盘点：Agent落地提速，收入仍难覆盖巨额投入</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>文章盘点字节跳动、阿里巴巴、腾讯、百度、月之暗面、DeepSeek、智谱、MiniMax八家企业的2026年进展，认为大模型落地重点已从聊天转向办公Agent。文中列出WorkBuddy年化收入超5亿美元、字节大模型业务ARR破500亿元、阿里云MaaS ARR破300亿元等数据，同时指出腾讯第三季度新AI产品拖累经营利润约152亿元，2027年续费、毛利和算力自给率将成为关键检验。</p>
+                        <h6>为什么值得看</h6><p>文章对照腾讯、字节、阿里等八家大模型企业的收入与资本开支，帮助理解Agent商业化热闹背后的投入压力和续费考验。</p><p class="pf-tg"><span>行业风向</span><span>互联网/科技</span><span>AI商业化</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p3" aria-labelledby="pf-d3" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>界面新闻　12-28 17:45</p>
+                        <h5>中国汽车2027年或迎出清加速，车企缩减新车投放并推进品牌整合</h5>
+                        <p class="pf-sm">界面新闻采访多位行业人士判断，2027年中国汽车市场有望恢复增长，但产业出清可能进一步加快，涉及品牌去留、新车投放、人员规模和销售网络。乘联分会预测2026年国内乘用车零售量从2374万辆降至1850万辆，理想汽车计划将车型更新周期延长至两年左右、2027年补充一至两款车型。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>华尔街见闻　12-28 14:42</p>
+                        <h5>比亚迪向300万天神之眼C用户免费开放城市领航，并拟入股地平线加深合作</h5>
+                        <p class="pf-sm">比亚迪宣布向300万名天神之眼C用户分批免费推送城市领航（视觉版），且终身不收软件费，首批覆盖汉、宋Pro等五款车，后续两批覆盖海鸥、秦PLUS等34个车型条目，但天神之眼C不提供城区领航兜底。比亚迪此前已与地平线签下五年战略合作框架，拟出资最高约7.8亿港元认购增发新股与权证，交易完成后持股比例拟升至约0.73%，权证全行权后约1.30%。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>虎嗅　12-28 14:22</p>
+                        <h5>美特斯邦威欠薪与面退风险交织，周成建押注贵州供应链改革自救</h5>
+                        <p class="pf-sm">美特斯邦威创始人周成建12月27日直播提出精简上海总部职能、将供应链全链条交由贵州工厂承接，并聚焦羽绒和针织品类，目标每年节省超过5000万元。公司同时面临员工欠薪与面退风险，12月25日股价收于0.55元，已连续6个交易日低于1元；2026年前三季度营收2.87亿元、归母净利润亏损8577万元。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>虎嗅　12-28 14:22</p>
+                        <h5>人形机器人前三季出货超3.8万台，乐园与药房先上岗、工厂落地仍看复购</h5>
+                        <p class="pf-sm">Counterpoint Research数据显示，2026年第三季度全球人形机器人出货超过1.6万台，前三季度累计超过3.8万台，增量主要来自乐园、门店和公共场所，而非工厂自动化。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-fmcg">
+                        <p>快消·耐消　界面新闻</p>
+                        <h5>中国汽车2027年或迎出清加速，车企缩减新车投放并推进品牌整合</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>界面新闻采访多位行业人士判断，2027年中国汽车市场有望恢复增长，但产业出清可能进一步加快，涉及品牌去留、新车投放、人员规模和销售网络。乘联分会预测2026年国内乘用车零售量从2374万辆降至1850万辆，理想汽车计划将车型更新周期延长至两年左右、2027年补充一至两款车型。</p>
+                        <h6>为什么值得看</h6><p>文章从新车投放、品牌整合、人员调整到经销商与供应商压力，梳理2027年汽车产业出清的具体路径。</p><p class="pf-tg"><span>行业风向</span><span>汽车/制造</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p4" aria-labelledby="pf-d4" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-soe">■ 国央企</em>澎湃·能见度　12-28 18:46</p>
+                        <h5>中国特种化工集团领导班子确定，董事长朱鹏来自中国电科</h5>
+                        <p class="pf-sm">新央企中国特种化工集团有限公司核心领导团队公布，朱鹏任董事长，闫哲任总经理；公司于2026年11月6日注册成立，注册资本100亿元人民币。北化股份与江南化工公告显示，相关股权管理职责将托管予中国特化集团并后续无偿划转，资产整合同步推进。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-soe">■ 国央企</em>虎嗅　12-22 22:13</p>
+                        <h5>华润万家换帅，张鑫接替奚勇任总经理</h5>
+                        <p class="pf-sm">12月16日华润万家官网领导班子栏目更新，张鑫位列第一，职务为华润万家（控股）有限公司总经理，接替奚勇。12月14日，张鑫因工作调动辞任华润置地执行董事、执行委员会成员、首席战略官、副总裁；在此次官网更新中，华润万家原董事长徐健、原总经理奚勇同时从名单撤下。华润万家2015年自营门店销售额达1094亿元、门店规模3400家，在CCFA相关榜单中的排名2024年降至第7。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-soe">■ 国央企</em>联商网　12-22 19:03</p>
+                        <h5>华润万家换帅，张鑫接任总经理并面临零售转型挑战</h5>
+                        <p class="pf-sm">12月16日华润万家官网领导班子栏目更新，张鑫位列第一并出任华润万家（控股）有限公司总经理，接替奚勇。张鑫此前于12月14日辞任华润置地执行董事、执行委员会成员、首席战略官、副总裁四项职务，徐健、奚勇的名字同时从官网领导班子名单撤下。华润万家销售额由2015年1094亿元降至2024年481.00亿元，门店降至2200家，门店调改和自有品牌策略仍面临组织、供应链与店态分层改造。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-soe">■ 国央企</em>虎嗅　12-18 21:10</p>
+                        <h5>杉杉集团重整正式收官，杉杉股份实控人变更为安徽省国资委</h5>
+                        <p class="pf-sm">12月17日杉杉股份公告，宁波市鄞州区人民法院12月15日裁定确认杉杉集团和宁波朋泽贸易有限公司重整计划执行完毕，杉杉股份进入安徽国资时代。皖维集团直接受让13.5%股份，并通过一致行动安排控制另外8.38%保留股票的表决权，合计控制21.88%表决权。海螺集团以约49.98亿元现金增资取得皖维集团60%股权，于8月10日完成工商变更，成为杉杉股份间接控股股东。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-soe">
+                        <p>国央企　澎湃·能见度</p>
+                        <h5>中国特种化工集团领导班子确定，董事长朱鹏来自中国电科</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>新央企中国特种化工集团有限公司核心领导团队公布，朱鹏任董事长，闫哲任总经理；公司于2026年11月6日注册成立，注册资本100亿元人民币。北化股份与江南化工公告显示，相关股权管理职责将托管予中国特化集团并后续无偿划转，资产整合同步推进。</p>
+                        <h6>为什么值得看</h6><p>领导班底与上市公司股权托管、划转安排同时披露，为理解新央企的业务整合路径提供了具体线索。</p><p class="pf-tg"><span>行业风向</span><span>国央企</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p5" aria-labelledby="pf-d5" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-ai">■ AI×</em>Management Consulted　12-23 13:20</p>
+                        <h5>AI 训练兼职薪酬与防骗指南：23 个平台时薪中位数 80 美元</h5>
+                        <p class="pf-sm">AI 训练兼职是真实存在的远程合同工作，AITraining.jobs 于 2026 年 12 月 18 日统计到 23 个平台共 242 个面向美国居民的顾问与商业专业人士岗位，标明时薪的岗位中位数为 $80，中间一半为 $65–$112.50。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-con">■ 咨询</em>Poets&amp;Quants　12-23 01:24</p>
+                        <h5>密歇根 Ross 2026 届 MBA 就业数据显示咨询占比升至 39.5%，中位基本薪资 $172,000</h5>
+                        <p class="pf-sm">密歇根 Ross 2026 届 MBA 就业数据显示，咨询占比升至 39.5%、科技回升，金融服务占比下降，中位基本薪资 $172,000。咨询中位薪资 $190,000，BCG 和麦肯锡各雇 18 名全职 Ross MBA、贝恩雇 12 名；科技占比由 13.1% 升至 17.7%，金融服务由 19.5% 降至 13.3%。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-con">■ 咨询</em>Management Consulted　12-11 01:25</p>
+                        <h5>咨询 Case Interview 头脑风暴攻略：分类、具体化想法并明确优先级</h5>
+                        <p class="pf-sm">Management Consulted 发布 Case Interview 头脑风暴指南，建议先争取 30–60 秒思考，说出 2–4 个 MECE 分类，再为每类补充 2–3 个贴合客户行业的想法，最后说明优先验证哪项及所需数据。文章强调框架需按案例调整、避免生搬硬套，并建议通过出声计时练习提升表现，例如用 1 分钟搭建分类、2 分钟展开陈述。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-con">■ 咨询</em>Management Consulted　12-10 04:15</p>
+                        <h5>罗兰贝格 Case 面试指南，含两轮流程、书面案例方法与备考计划</h5>
+                        <p class="pf-sm">Management Consulted 发布罗兰贝格 2026 to 2027 周期 Case 面试指南，拆解网测、至少两轮 case 与 fit 面试、书面案例和合伙人面试的流程与准备方法。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-ai">
+                        <p>AI×　Management Consulted</p>
+                        <h5>AI 训练兼职薪酬与防骗指南：23 个平台时薪中位数 80 美元</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>AI 训练兼职是真实存在的远程合同工作，AITraining.jobs 于 2026 年 12 月 18 日统计到 23 个平台共 242 个面向美国居民的顾问与商业专业人士岗位，标明时薪的岗位中位数为 $80，中间一半为 $65–$112.50。</p>
+                        <h6>为什么值得看</h6><p>基于23个平台242个在招岗位的薪酬数据，说明咨询经验的时薪溢价与兼职工时不稳定并存，并给出防骗核验方法。</p><p class="pf-tg"><span>求职攻略</span><span>AI商业化</span><span>管理咨询</span></p>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="pf-pn" role="tabpanel" id="pf-p6" aria-labelledby="pf-d6" tabindex="0" hidden>
+                    <ul>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>虎嗅　12-28 18:41</p>
+                        <h5>国产大模型企业2026年商业化盘点：Agent落地提速，收入仍难覆盖巨额投入</h5>
+                        <p class="pf-sm">文章盘点字节跳动、阿里巴巴、腾讯、百度、月之暗面、DeepSeek、智谱、MiniMax八家企业的2026年进展，认为大模型落地重点已从聊天转向办公Agent。文中列出WorkBuddy年化收入超5亿美元、字节大模型业务ARR破500亿元、阿里云MaaS ARR破300亿元等数据，同时指出腾讯第三季度新AI产品拖累经营利润约152亿元，2027年续费、毛利和算力自给率将成为关键检验。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-ai">■ AI×</em>人人都是产品经理　12-28 16:45</p>
+                        <h5>B 端 AI 首发场景选择方法：四把筛选尺子与需求取舍话术</h5>
+                        <p class="pf-sm">作者提出用业务价值、数据可得性、流程可控性和验证周期四把尺子筛选企业 AI 首个落地场景，聚焦能在 2 到 4 周内验证的小切口。首期建议只做读操作和生成草稿，从历史库抽取 50 到 100 条真实脏数据建立评测，避免直接开放自动改单、退款等写权限。文章以电商售后工单、异常订单自动闭环和经营决策 AI 大脑三个需求为例，演示如何选首发、分期推进或劝退固定规则需求。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-fmcg">■ 快消·耐消</em>华尔街见闻　12-28 14:42</p>
+                        <h5>比亚迪向300万天神之眼C用户免费开放城市领航，并拟入股地平线加深合作</h5>
+                        <p class="pf-sm">比亚迪宣布向300万名天神之眼C用户分批免费推送城市领航（视觉版），且终身不收软件费，首批覆盖汉、宋Pro等五款车，后续两批覆盖海鸥、秦PLUS等34个车型条目，但天神之眼C不提供城区领航兜底。比亚迪此前已与地平线签下五年战略合作框架，拟出资最高约7.8亿港元认购增发新股与权证，交易完成后持股比例拟升至约0.73%，权证全行权后约1.30%。</p>
+                      </li>
+                      <li>
+                        <p class="pf-mt"><em class="pf-c-net">■ 互联网</em>Sixth Tone　12-28 13:41</p>
+                        <h5>AI短剧2026年放量增长，但制作降本未带来收益普及</h5>
+                        <p class="pf-sm">AI生成短剧在2026年进入规模化制作阶段，字节跳动旗下红果短剧截至2026年7月日活达1.68亿；代表作《万妖图录传》上线不足九个月扩展至15季、近1800集，累计播放量超100亿。</p>
+                      </li>
+                    </ul>
+                    <aside>
+                      <div class="pf-dh pf-c-net">
+                        <p>互联网　虎嗅</p>
+                        <h5>国产大模型企业2026年商业化盘点：Agent落地提速，收入仍难覆盖巨额投入</h5>
+                      </div>
+                      <div class="pf-db">
+                        <h6>AI 导读</h6><p>文章盘点字节跳动、阿里巴巴、腾讯、百度、月之暗面、DeepSeek、智谱、MiniMax八家企业的2026年进展，认为大模型落地重点已从聊天转向办公Agent。文中列出WorkBuddy年化收入超5亿美元、字节大模型业务ARR破500亿元、阿里云MaaS ARR破300亿元等数据，同时指出腾讯第三季度新AI产品拖累经营利润约152亿元，2027年续费、毛利和算力自给率将成为关键检验。</p>
+                        <h6>为什么值得看</h6><p>文章对照腾讯、字节、阿里等八家大模型企业的收入与资本开支，帮助理解Agent商业化热闹背后的投入压力和续费考验。</p><p class="pf-tg"><span>行业风向</span><span>互联网/科技</span><span>AI商业化</span></p>
+                      </div>
+                    </aside>
+                  </div>
+          </div>
+        </article>
       </section>
 
       <!-- ============ 防坑 ============ -->
