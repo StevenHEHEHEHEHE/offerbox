@@ -809,8 +809,35 @@ html[data-theme="dark"] .pf-news {
 .pf-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 14px 10px;
   margin-top: 26px;
+}
+
+.pf-btns .btn {
+  white-space: nowrap;
+}
+
+@container (width > 900px) {
+  .pf-btns .btn {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
+.pf-download {
+  background: #292e62;
+  color: #fff;
+  border-color: #a6adff;
+  box-shadow: none;
+}
+
+.pf-download:hover {
+  background: #39418a;
+  border-color: #fff;
+}
+
+.pf-download:focus-visible {
+  outline-color: #fff;
 }
 
 /* 未启用状态：虚线、无阴影、无悬停位移 */
